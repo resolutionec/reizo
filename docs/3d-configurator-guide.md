@@ -83,7 +83,7 @@ These caused visible bugs on iPhones and are now fixed. Reuse these fixes from t
 
 1. **Coplanar surfaces flicker (z-fighting).** Keep inlays and plates **≥ 0.09 mm** proud of the surface beneath, not 0.02 mm.
 2. **Camera depth range:** `PerspectiveCamera(26, aspect, near 8, far 1200)`. Never use near 1 / far 5000.
-3. **`logarithmicDepthBuffer: true`** on the renderer fixes remaining near-touching parts on mobile GPUs.
+3. **`logarithmicDepthBuffer: true`** on the renderer fixes remaining near-touching parts on mobile GPUs. (Exception: the Resolution Eyecare export of the M3171/M5006 viewer ships with it **off**; leave each viewer as shipped.)
 4. **`polygonOffset`:** metal factor/units −1, engraving −2, dark parts (slots, pins) −3, so hardware always wins over adjoining acetate.
 5. **Never use `transmission` for crystal acetate.** Its low-res render pass shimmers on phones and smears hidden internals. Use instead:
    - alpha blending (`transparent`, opacity ~.6) on the **front faces**, depthWrite on, renderOrder 2;
@@ -156,7 +156,7 @@ Collected from the review rounds on three models. Read this before starting a ne
 1. **Trace the front first, lenses first.** Lens outline → rim / eyewire → bridge → mounts / end-pieces → temples → small hardware. Get sign-off on a trace overlay (PNG on the reference photo) before building 3D.
 2. **Scale from a published spec.** Set mm/px so the traced lens width equals eye size A, then check that the gap between the lenses comes out as the bridge (DBL). If both match (M5006: A 46 → DBL 22.0), scale and trace are right. If they disagree, use a value between and say so.
 3. **Trace both lenses, then mirror one.** Compare left and right; where they agree within a few px, average and mirror. Where a temple or post hides an edge, use the other side.
-4. **Check against every colourway photo.** Solid-tint lenses show the clear polished bevel as a light band at the edge — the lens outline is the outer edge, not the tint edge.
+4. **Trace against one colourway photo, then compare the others by eye.** The lens edge is where the lens's colour, or its clear area, ends; a polished bevel outside that is built as a bevel, not as lens (updated 2026-12-01, see section 10).
 5. **Keep a zoomable inspection page** (separate artifact: pan, zoom to ~12 mm, no auto-rotate, no edge fade). The client marks up screenshots of it; this is the fastest review loop.
 6. **Render the same angle as the reference photo** before answering a markup, and check from at least two other angles. Most "still looks off" replies came from fixing one view and breaking another.
 
@@ -205,3 +205,15 @@ Yes, measurably, for three reasons:
 - **Better inputs (see `new-model-intake.md` §3):** a straight side photo, a top-down photo, and close-ups of bridge, mounts, hinge, pads and tips from the start. On M5006 these arrived one at a time, which drove most of the back-and-forth.
 
 What does not carry over: every new frame still needs its own trace and a review pass, and new construction types (e.g. acetate full-rim vs titanium rimless) need new parts.
+
+## 10. Trace accuracy and render rules (from the Resolution Eyecare export, 2026-12-01)
+Full method: `docs/TRACING-AND-TOLERANCES.md`. Source files: `docs/rec-export/`.
+- **Trace within 0.02 mm of the reference photo** on every model, new or revised, against one colourway photo per model. Measure the photo's edge to a fraction of a pixel about every 2 px along each traced edge, compare with the finished (smoothed) outline, then look at the whole outline over the photo: numbers alone miss a trace more than ~0.7 mm off.
+- Where a photo can't support it (blur, hidden edges, angled views), get as close as it allows and **report which parts fall short and by how much**. Never claim the standard where it wasn't measured.
+- **Study every photo first:** darkened, whites and blacks stretched, and by colour strength. Measure from the untouched pixels.
+- Fit the frame's centre line first; pixel `i` covers `i` to `i+1` (centre `i+0.5`). Check each photo's own scale before tracing from it.
+- Don't let the edge reader follow floor shadows, temples seen through the lens, or reflections.
+- An edge that meets the mirror axis is splined together with its mirror image, then cut to one half.
+- **Default nose pad** when photos don't show it: the M3171 teardrop, about 5.9 × 12.0 × 1.05 mm, narrow at the top, fuller below, rounded edges (`padShape()`). Position, angle, finish and mounting come from the frame's own photos.
+- **No text on renders:** no model number, size line, colour code, printed brand name or other white lettering. Logo marks and engraved patterns stay.
+- **Viewer hosting:** the canvas overscans its slot (150% × 170%), so clip the page horizontally (`overflow-x: clip`) or phones scroll sideways. Bump a `?v=` on the viewer script whenever it changes.
