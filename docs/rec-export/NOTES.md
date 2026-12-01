@@ -14,3 +14,9 @@ These files came from the Resolution Eyecare site's export of the M3171 and M500
 | Photo study first | Darkened / stretched / color-strength views before tracing | Not stated | Adopted (tool not in this repo yet) |
 | React / Next.js wrapper | `KitView`, `ViewerStage`, `motion.ts`, `framing.ts` | Plain HTML site | Not needed here |
 | Tools | Node scripts in `tools/3d/` | Python scripts in `tools/` | Node scripts not in this repo yet |
+
+## M3171 files (`assets/3d/m3171/`, added 2026-12-01)
+- `HANDOFF.md`: the Resolution Eyecare changes to M3171: front outline and lens edge retraced (2026-11-29), and stepped temple tips (inside the teardrop the outer face drops 0.45 mm to a dark floor about 0.45 mm wide, longer past the opening's point toward the hinge, with a fine bright lip; the inner face stays gold with the same see-through opening).
+- `kit-trace.json`: the kit's numbers **before** that retrace. Checked: identical to this site's current M3171 geometry (WIRE, EN_OUT, LENS, EN_IN and the temple cutout match to 0.000 mm). So this site is exactly the pre-retrace version.
+- `trace-map.json`: where the front photo sits for the retrace scripts: 10.8932 px/mm, centre (799.865, 364.267) on `m3171-front-black-gold.jpg` at 1600 px wide.
+- **Still missing to port the retrace:** the retraced numbers themselves. They live in the export's `web/public/3d/eyewear-viewer.js` (and the tip floor outline `GEO.TEMPLE.floor`); neither is in these files.
