@@ -206,6 +206,8 @@ Yes, measurably, for three reasons:
 
 What does not carry over: every new frame still needs its own trace and a review pass, and new construction types (e.g. acetate full-rim vs titanium rimless) need new parts.
 
+- **Triangle budget (2026-12-01).** Keep each model under about 400k triangles. The REC export subdivided the M5006 neck pieces three times: 166k triangles each, 882k for the frame, and the hero rotation stuttered. Two levels look the same and bring the frame to 384k. One level visibly changes the neck shading. Check with `renderer.info.render.triangles` before shipping a new part, and compare against the previous build.
+
 ## 10. Trace accuracy and render rules (from the Resolution Eyecare export, 2026-12-01)
 Full method: `docs/TRACING-AND-TOLERANCES.md`. Source files: `docs/rec-export/`.
 - **Trace within 0.02 mm of the reference photo** on every model, new or revised, against one colourway photo per model. Measure the photo's edge to a fraction of a pixel about every 2 px along each traced edge, compare with the finished (smoothed) outline, then look at the whole outline over the photo: numbers alone miss a trace more than ~0.7 mm off.

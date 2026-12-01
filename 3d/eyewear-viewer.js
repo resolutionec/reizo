@@ -371,7 +371,7 @@ function neckPiece(g,bx,by,fx,fy,DR=1.39,SH=0){ // symmetric: round bulb at the 
   const dx=fx-bx,dy=fy-by,Ln=Math.hypot(dx,dy),r=1.45,sh=new THREE.Shape(),a0=Math.atan2(.82,1.15);
   // owner photo (2026-11-26): round bulb, narrow waist about mid-way, then widening again as it flares toward the fin
   sh.moveTo(Ln,1.28);sh.bezierCurveTo(Ln*.74,.66,Ln*.34,.46,1.15,.82);sh.absarc(0,0,r,a0,-a0,false);sh.bezierCurveTo(Ln*.34,-.46,Ln*.74,-.66,Ln,-1.28);sh.closePath();
-  let ng=subdiv(ext(sh,.8,.32,4,32),3);ng.translate(0,0,.32);
+  let ng=subdiv(ext(sh,.8,.32,4,32),2); // 2 levels (was 3): same shape and shading, 4x fewer triangles; 3 levels made each neck 166k triangles and slowed the herong.translate(0,0,.32);
   // the neck also moves back to the middle of the fin's depth where it joins it (owner, 2026-11-26: it meets the fin at its centre), ending 0.7 mm thick
   // owner reference (2026-11-26): the neck sweeps down from the front plane onto the fin instead of ending in a step, so it thins toward the fin
   const A0=.55,SM=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)},ZF=1.44;
