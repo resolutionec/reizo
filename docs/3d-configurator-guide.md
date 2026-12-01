@@ -200,7 +200,7 @@ Collected from the review rounds on three models. Read this before starting a ne
 
 ### 9.6 Will the next model be faster?
 Yes, measurably, for three reasons:
-- **Reusable code:** lens rings, edge clamps, symmetric necks, hex bolts, nose-pad assembly, swept straps, stepped sleeves, temple profile with mastoid wrap, tip collars and the inspection page now exist as functions in `tools/m5006-build.js` / `tools/m3171-build.js`. A similar frame starts from these, not from scratch.
+- **Reusable code:** lens rings, edge clamps, symmetric necks, hex bolts, nose-pad assembly, swept straps, stepped sleeves, temple profile with mastoid wrap, tip collars and the inspection page now exist as functions in the shared viewer `3d/eyewear-viewer.js` (Reizo repo; the Resolution Eyecare export, which supersedes the earlier separate `tools/m3171-build.js` / `tools/m5006-build.js`). A similar frame starts from these, not from scratch.
 - **Known failure list:** sections 9.3–9.4 cover the fixes that took the most rounds (gaps, steps, floating parts, jagged traces, faceting, hollow tips). Checking them before the first preview removes most review rounds.
 - **Better inputs (see `new-model-intake.md` §3):** a straight side photo, a top-down photo, and close-ups of bridge, mounts, hinge, pads and tips from the start. On M5006 these arrived one at a time, which drove most of the back-and-forth.
 

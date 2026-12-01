@@ -7,7 +7,7 @@ Model M3171 (titanium round optical frame) is hand-built in Three.js r160 from t
 
 Colourways (fixed SKUs): Teal / Antique Gold (default), Black / Gold, Black / Silver, Navy / Antique Silver.
 
-Tracing scripts: `tools/trace.py`, `tools/bridge.py`, `tools/prep.py`. Model code: `tools/m3171-build.js` (spliced into `index.html`).
+Tracing scripts: `tools/*.py`. Model code: `3d/eyewear-viewer.js` (both models; the Resolution Eyecare export of 2026-12-01, see `docs/rec-export/`). Serve over HTTP to test.
 
 ## Placeholders to replace
 Address, phone, contact email (`info@reizo.example`), Atelier facts and portrait, Process/FAQ draft copy, tagline, other collection works.
