@@ -200,7 +200,7 @@ form{display:flex;flex-direction:column;gap:6px}
 .ab a{text-decoration:none;padding:6px 12px;border:1.5px solid var(--hair);border-radius:99px;letter-spacing:.04em}
 .ab a[aria-current=page]{border-color:#6e5ba8;color:#6e5ba8}
 .ab a:hover{color:#6e5ba8;border-color:#6e5ba8}
-.cb{--or:#ddd3ef;--pu:#5a4796;--pu-soft:#f3effa;background:var(--or);color:#1c1b19;margin:28px calc(50% - 50vw) 0;padding:clamp(40px,7vw,96px) max(4vw,16px) clamp(56px,8vw,110px)}
+.cb{--or:#ddd3ef;--pu:#5a4796;--pu-soft:#f3effa;background:var(--or);color:#1c1b19;margin:28px calc(50% - 50vw) clamp(56px,7vw,90px);padding:clamp(40px,7vw,96px) max(4vw,16px) clamp(56px,8vw,110px)}
 .cb-in{max-width:1600px;margin:0 auto}
 .cb h1{font-size:clamp(48px,9vw,128px);letter-spacing:-.035em;line-height:.95;margin:0 0 clamp(36px,6vw,72px)}
 .cb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(28px,5vw,80px)}
@@ -553,8 +553,7 @@ form{display:flex;flex-direction:column;gap:6px}
             from <label class="sr" for="b-co">Brand or company</label><input id="b-co" name="company" placeholder="your brand" autocomplete="organization" data-fit>.
             I&rsquo;m interested in <label class="sr" for="b-re">Interested in</label><select id="b-re" name="re" data-fit><option>Model M5006</option><option>Model M3171</option><option>your acetate frames</option><option>your titanium frames</option><option>your metal frames</option><option>your accessories</option><option>the full collection</option></select>
             and I&rsquo;d like to talk about <label class="sr" for="b-type">Enquiry type</label><select id="b-type" name="type" data-fit><option>a wholesale order</option><option>a retail order</option><option>stock and availability</option><option>developing our own frames</option><option>something else</option></select>.
-            Reach me at <label class="sr" for="b-mail">Email</label><input id="b-mail" name="email" type="email" placeholder="email address" autocomplete="email" required data-fit>
-            or <label class="sr" for="b-tel">Phone (optional)</label><input id="b-tel" name="phone" type="tel" placeholder="phone" autocomplete="tel" data-fit>.</p>
+            Reach me at <label class="sr" for="b-mail">Email</label><input id="b-mail" name="email" type="email" placeholder="email address" autocomplete="email" required data-fit>.</p>
           <label class="sr" for="b-msg">Anything else (optional)</label><textarea class="cb-note" id="b-msg" name="message" rows="1" placeholder="Anything else? (optional)"></textarea>
           <div class="cb-row">
             <button class="cb-btn" type="submit">Prepare enquiry →</button>
@@ -570,11 +569,6 @@ form{display:flex;flex-direction:column;gap:6px}
         </div>
       </div>
     </div>
-  </div>
-  <div class="cb-meta">
-    <div><div class="caps">Address</div>To confirm</div>
-    <div><div class="caps">Telephone</div>To confirm</div>
-    <div><div class="caps">Email</div><a href="mailto:info@reizo.example">info@reizo.example</a></div>
   </div>
 </section>
 </main>
@@ -707,7 +701,7 @@ fb.addEventListener('submit',e=>{
   if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){err.textContent='Please fill in your name and a valid email address.';(!d.name.trim()?nm:ml).focus();return}
   err.textContent='';
   const subject=`Enquiry · ${d.type} · ${d.re}`;
-  textB=`${subject}\n\nMy name is ${d.name}${d.company?' from '+d.company:''}. I'm interested in ${d.re} and I'd like to talk about ${d.type}.\nReach me at ${d.email}${d.phone?' or '+d.phone:''}.\n${d.catalogue?'\nPlease send me the full catalogue too.\n':''}${d.message?'\n'+d.message+'\n':''}`;
+  textB=`${subject}\n\nMy name is ${d.name}${d.company?' from '+d.company:''}. I'm interested in ${d.re} and I'd like to talk about ${d.type}.\nReach me at ${d.email}.\n${d.catalogue?'\nPlease send me the full catalogue too.\n':''}${d.message?'\n'+d.message+'\n':''}`;
   document.getElementById('b-mailto').href=`mailto:info@reizo.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textB)}`;
   document.getElementById('b-done').hidden=false;
 });
