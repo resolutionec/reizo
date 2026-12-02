@@ -208,6 +208,7 @@ What does not carry over: every new frame still needs its own trace and a review
 
 - **Triangle budget (2026-12-01).** Keep each model under about 400k triangles. The REC export subdivided the M5006 neck pieces three times: 166k triangles each, 882k for the frame, and the hero rotation stuttered. Two levels look the same and bring the frame to 384k. One level visibly changes the neck shading. Check with `renderer.info.render.triangles` before shipping a new part, and compare against the previous build.
 - **Measure text with the real fonts (2026-12-01).** Button labels measured as centred in a fallback typeface sat 2 px high in Courier Prime, which is what visitors see. The sandbox blocks fonts.googleapis.com, so headless Chrome silently substitutes a fallback font. Route the font request to local `@fontsource` files (`tools/test/real-fonts.js`) and check the loaded font list before measuring text.
+- **Callout camera views (2026-12-01).** Bridge turns the model straight on (`[0,0,1]`); Lens turns it 45° from the front-left with the near temple in view (`[-1,.12,1]`). These are the defaults for every model. The M5006 lens highlight was skipped in the REC viewer (`!lensy`); a glow alone barely shows on a pale tinted lens, so the lens gets a brass edge outline (`EdgesGeometry`, 35°) plus emissive .55.
 
 ## 10. Trace accuracy and render rules (from the Resolution Eyecare export, 2026-12-01)
 Full method: `docs/TRACING-AND-TOLERANCES.md`. Source files: `docs/rec-export/`.

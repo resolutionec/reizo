@@ -25,6 +25,8 @@ Paste this into the new project's `CLAUDE.md`. Copy `docs/` and `TRACING-AND-TOL
 
 **Default nose pad shape:** when the photos don't show a frame's nose pad shape clearly, use the M3171's, unless the user says otherwise: a teardrop plate, narrow at the top, fuller in the lower half, about 5.9 wide × 12.0 long × 1.05 mm thick, flat with rounded edges (`padShape()` in the viewer). Take position, angle, finish and mounting hardware from the frame's own photos.
 
+**Callout camera views (every model, unless the user says otherwise):** when a part is selected on a product page, the model turns to that part's view. Bridge: straight on, `[0,0,1]`. Lens: 45° from the front-left with the near temple in view, `[-1,.12,1]`. The selected part is highlighted, lenses included (brass outline around the lens edge plus a soft glow). Directions are camera offsets from the model's centre in `VIEWS`, front = +z.
+
 **3D renders: no model number, size line or color code,** on any model in any color, even where the product photos show them, and no other white lettering. A brand name printed inside the temples counts as text and is left off. Logo marks stay, white ones too, and so do engraved metal patterns.
 
 **Process:**

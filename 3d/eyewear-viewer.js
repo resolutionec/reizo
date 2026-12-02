@@ -586,7 +586,7 @@ applyMaterials();
 
 
 /* ---------- views ---------- */
-const VIEWS={brow:[0,0,1], /* bridge: straight on, facing the viewer */end:[1,.35,.7],temple:[1,.15,-.3],lens:[.9,.08,.5]};
+const VIEWS={brow:[0,0,1], /* bridge: straight on, facing the viewer */end:[1,.35,.7],temple:[1,.15,-.3],lens:[-1,.12,1] /* lens: 45° from the front-left, near temple visible */};
 let camGoal=null,resumeT=0,mode='home',baseDist=420;
 const fit=(w,h)=>{const a=w/h;baseDist=Math.max(mode==='home'?362:305,493/a); // 1.5x larger than before, capped to fit the stage at every angle
   if(mode==='home'){controls.minDistance=baseDist*.78;controls.maxDistance=baseDist} /* hero zoom limited to ~1.3x */else{controls.minDistance=baseDist*.65;controls.maxDistance=baseDist*1.6}}; /* product page: zoom in limited to ~1.5x */

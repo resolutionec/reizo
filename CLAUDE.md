@@ -17,6 +17,8 @@ The Reizo website (reseller / distributor) is a single `index.html` with hash ro
 
 **Default nose pad shape:** when the photos don't show it clearly, use the M3171 teardrop (about 5.9 × 12.0 × 1.05 mm, narrow top, fuller below, rounded edges). Position, angle, finish and mounting come from the frame's own photos.
 
+**Callout camera views (every model, unless the user says otherwise):** when a part is selected on a product page, the model turns to that part's view. Bridge: straight on, `[0,0,1]`. Lens: 45° from the front-left with the near temple in view, `[-1,.12,1]`. The selected part is highlighted, lenses included (brass outline around the lens edge plus a soft glow). Directions are camera offsets from the model's centre in `VIEWS`, front = +z.
+
 **No text on 3D renders:** no model number, size line, color code or printed brand name, in any color. Logo marks and engraved patterns stay.
 
 Conventions:

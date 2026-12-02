@@ -131,6 +131,7 @@ a.work:hover .pic img{transform:scale(1.04)}
 /* one button style site-wide: purple outline pill, purple fill on hover */
 .btn,.cb-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:46px;padding:11px 22px 9px;border:2px solid #5a4796;border-radius:99px;background:transparent;color:#5a4796;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
 .btn:hover,.btn:focus-visible,.cb-btn:hover,.cb-btn:focus-visible{background:#5a4796;color:#fff;outline:none}
+.btn .arr,.cb-btn .arr{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.45em;font-weight:700;line-height:0;margin-left:.45em;margin-right:-.2em;position:relative;top:-.04em}
 
 /* object */
 .crumb{font-size:13px;padding:6px 0 0;letter-spacing:.04em}
@@ -518,7 +519,7 @@ form{display:flex;flex-direction:column;gap:6px}
             or <label class="sr" for="b-tel">Phone (optional)</label><input id="b-tel" name="phone" type="tel" placeholder="phone" autocomplete="tel" data-fit>.</p>
           <label class="sr" for="b-msg">Anything else (optional)</label><textarea class="cb-note" id="b-msg" name="message" rows="1" placeholder="Anything else? (optional)"></textarea>
           <div class="cb-row">
-            <button class="cb-btn" type="submit">Prepare enquiry →</button>
+            <button class="cb-btn" type="submit">Prepare enquiry<span class="arr" aria-hidden="true">→</span></button>
             <label class="cb-chk"><input type="checkbox" name="catalogue" id="b-cat"> Yes, send me the full catalogue too.</label>
           </div>
           <p class="cb-err" id="b-err" role="alert"></p>
@@ -720,6 +721,6 @@ addEventListener('resize',collect);arm();
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="3d/eyewear-viewer.js?v=20261201e"></script>
+<script type="module" src="3d/eyewear-viewer.js?v=20261201f"></script>
 </body>
 </html>
