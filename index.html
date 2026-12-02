@@ -81,8 +81,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cfg-row{display:flex;align-items:center;gap:14px}
 .mdl{display:flex;gap:6px}.mbtn{font:inherit;font-size:13px;letter-spacing:.06em;background:none;border:1px solid var(--hair);padding:5px 12px;cursor:pointer;color:var(--mute)}.mbtn[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 .cfg-k{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.cfg-v{font-size:13px;color:var(--mute);min-width:96px;white-space:nowrap}
-.sw{display:flex;gap:6px}
+.cfg-v{font-size:13px;color:var(--mute);min-width:var(--cfg-name,96px);white-space:nowrap} /* room for the longest colour name, so the row never shifts */
+.sw{display:flex;gap:6px;min-width:calc(var(--cfg-sw,5) * 30px + (var(--cfg-sw,5) - 1) * 6px)} /* room for the largest swatch set */
 .swatch{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
 .swatch i{display:block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .2s}
 .swatch[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
@@ -588,6 +588,7 @@ const OPTS={ // fixed SKU colourways. M3171: enamel colour / metal finish. M5006
 const SAMPLE={model:'m5006',way:'teal',way5:'pw-violet'}; // default model and colourways shown on load and on Reset
 let cfg={...SAMPLE};
 try{const s=JSON.parse(localStorage.getItem('rz-cfg2')||'null');if(s&&OPTS.way.some(o=>o[0]===s.way)&&OPTS.way5.some(o=>o[0]===s.way5)&&MODELS.some(m=>m[0]===s.model))cfg={...SAMPLE,...s}}catch(e){}
+{const all=Object.values(OPTS).flat();document.documentElement.style.setProperty('--cfg-name',Math.max(...all.map(o=>o[1].length))+'ch');document.documentElement.style.setProperty('--cfg-sw',Math.max(...Object.values(OPTS).map(v=>v.length)))} // fixed config row: sized from the colour lists
 const nameOf=(k)=>OPTS[k].find(o=>o[0]===cfg[k])[1];
 const LABEL={ // homepage wall label per model
   m5006:()=>{const [f,l]=nameOf('way5').split(' / ');return `<span class="ln"><b>Brand:</b> Matsuda</span><span class="ln"><b>Model M5006:</b> Titanium rimless sunglasses</span><span class="ln"><b>Material:</b> Titanium</span><span class="ln"><b>Frame:</b> ${f}</span><span class="ln"><b>Lens:</b> ${l}</span><a href="#object-m5006">View work →</a>`},
