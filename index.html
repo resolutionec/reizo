@@ -606,7 +606,7 @@ const renderRoom=(id)=>{
   document.getElementById('room-title').textContent=r.t;
   document.getElementById('room-sub').textContent=r.s;
   document.getElementById('room-tabs').innerHTML=ROOMS.map(x=>`<a href="#room-${x.id}" ${x.id===r.id?'aria-current="page"':''}>${x.n} ${x.l}</a>`).join('');
-  document.getElementById('room-filter').innerHTML=r.f?['all','optical','sun'].map(f=>`<button data-f="${f}" aria-pressed="${filter===f}">${f}</button>`).join(''):'';
+  const rf=document.getElementById('room-filter');rf.innerHTML=['all','optical','sun'].map(f=>`<button data-f="${f}" aria-pressed="${filter===f}"${r.f?'':' tabindex="-1"'}>${f}</button>`).join('');rf.style.visibility=r.f?'':'hidden';rf.setAttribute('aria-hidden',r.f?'false':'true'); // keep the row's space so the room tabs stay put
   const list=WORKS[r.id].filter(w=>!r.f||filter==='all'||w.type===filter);
   document.getElementById('room-grid').innerHTML=list.map(w=>w.no?
     `<a class="work" href="${w.href}"><div class="pic"><img src="${w.img}" alt="Model ${w.no}"></div><div class="label"><b>Model ${w.no}</b><br>${w.t}</div></a>`:
