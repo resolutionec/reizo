@@ -87,7 +87,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .swatch i{display:block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .2s}
 .swatch[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
 .swatch:hover i{transform:scale(1.15)}
-.cfg-note{text-align:center;margin:10px 0 0;padding-bottom:28px}
+.cfg-note{text-align:center;margin:10px 0 0;padding-bottom:28px;font-size:11px;letter-spacing:.02em}
 .reset{background:none;border:0;padding:4px;text-decoration:underline;text-underline-offset:3px;font-size:13px;color:inherit;cursor:pointer}
 .havana{background:radial-gradient(circle at 30% 30%,#b8742c 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#8a4a18 0 22%,transparent 23%),radial-gradient(circle at 40% 75%,#1a0b04 0 16%,transparent 17%),#3b1d0a}
 
@@ -609,7 +609,7 @@ const cfgHTML=(home)=>{const k=home?(cfg.model==='m5006'?'way5':'way'):(String(w
   <div class="cfg-row"><span class="cfg-k">Color</span>
   <div class="sw">${OPTS[k].map(([v,n,c])=>`<button class="swatch" data-k="${k}" data-v="${v}" title="${n}" aria-label="Color: ${n}" aria-pressed="${cfg[k]===v}"><i class="${v==='havana'?'havana':''}" style="${c?`background:${c}`:''}"></i></button>`).join('')}</div>
   <span class="cfg-v" data-name="${k}">${nameOf(k)}</span></div>`).join('')}</div>
-  <p class="small cfg-note">On-screen colors may differ from the actual product due to display settings and lighting.</p>`};
+  <p class="small cfg-note">(On-screen colors may differ from the actual product due to display settings and lighting.)</p>`};
 const paintCfg=()=>{
   {const hf=document.getElementById('hero-fallback');const f=cfg.model==='m3171'?['img/m3171-front.jpg','Model M3171 titanium optical frame, front view']:['img/m5006-front.jpg','Model M5006 rimless titanium sunglasses, front view'];if(hf&&!hf.src.endsWith(f[0])){hf.src=f[0];hf.alt=f[1]}} // placeholder shown until the 3D model starts: match the model that will load
   document.querySelectorAll('[data-cfg]').forEach(el=>el.innerHTML=cfgHTML(!!el.closest('[data-view=home]')));
