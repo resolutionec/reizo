@@ -36,12 +36,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rule{border:0;border-top:1.5px solid var(--line);margin:0}
 
 /* nav */
-.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;padding:22px 0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 0 14px} /* logo centred, menu centred underneath */
+.nav nav{display:flex;flex-direction:column;align-items:center;width:100%}
 .brand{font-size:20px;letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
 .brand .mark{height:30px;width:auto;display:block}
 .brand .logo{height:30px;width:auto;display:block}
 @media(max-width:600px){.brand .logo{height:24px}}
-.nav ul{display:flex;flex-wrap:wrap;gap:4px 26px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;list-style:none;margin:0;padding:0}
 .nav ul a{display:inline-block;padding:8px 0;text-decoration:none;font-size:13px;letter-spacing:.08em}
 .more-li,.more-menu{display:none!important}
 .more{background:none;border:0;padding:8px 0;min-height:44px;font-size:13px;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
@@ -262,7 +263,8 @@ form{display:flex;flex-direction:column;gap:6px}
   .more-menu{display:flex!important;flex-direction:column;max-height:0;overflow:hidden;opacity:0;margin-top:4px;border-top:1px solid transparent;transition:max-height .38s ease-in-out,opacity .3s ease-in-out,border-color .3s ease-in-out}
   .more-menu.open{max-height:200px;opacity:1;border-top-color:var(--hair)}
   .more-menu li{border-bottom:1px solid var(--hair)}
-  .more-menu a{display:flex;min-height:48px;align-items:center;width:100%}
+  .more-menu{align-self:stretch}
+  .more-menu a{display:flex;min-height:48px;align-items:center;justify-content:center;width:100%}
   .two{grid-template-columns:1fr;gap:30px}
   .three,.views{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
