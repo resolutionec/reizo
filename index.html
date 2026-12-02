@@ -551,7 +551,7 @@ const ROOMS=[
 const alt=(m)=>['sun','optical','sun','optical','sun','optical','sun','optical','sun'].map(k=>({type:k,t:`${m} ${k==='sun'?'sunglasses':'optical'}`}));
 const WORKS={
   acetate:alt('Acetate').map(w=>({...w,img:'img/acetate-dita-front.jpg'})),
-  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:alt('Mixed material'),
+  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:alt('Mixed material').map(w=>({...w,img:'img/mixed-front.jpg'})),
   accessory:['Hinge component','Spring hinge','Temple core','Temple tip','Nose pad','Screw kit','Brow bar plate','Case','Cleaning cloth'].map(t=>({type:'comp',t}))};
 const MODELS=[['m5006','M5006'],['m3171','M3171']];
 const OPTS={ // fixed SKU colourways. M3171: enamel colour / metal finish. M5006: frame finish / lens tint
@@ -594,7 +594,7 @@ const SPECS5=[['Eye size A',46,'mm'],['Eye size B','≈40','mm'],['Bridge size',
 document.getElementById('spec-grid5').innerHTML=SPECS5.map(([k,v,u])=>`<div><dt>${k}</dt><dd class="${v==null?'tbc':''}">${v==null?'—':v+(u||'')}</dd></div>`).join('');
 
 /* home room cards */
-document.getElementById('room-cards').innerHTML=ROOMS.map(r=>`<a class="room-card" href="#room-${r.id}"><div class="pic"><img src="${r.id==='acetate'?'img/acetate-dita-front.jpg':'img/m3171-front.jpg'}" alt=""></div><span>${r.n} · ${r.l}</span></a>`).join('');
+document.getElementById('room-cards').innerHTML=ROOMS.map(r=>`<a class="room-card" href="#room-${r.id}"><div class="pic"><img src="${r.id==='acetate'?'img/acetate-dita-front.jpg':r.id==='metal'?'img/mixed-front.jpg':'img/m3171-front.jpg'}" alt=""></div><span>${r.n} · ${r.l}</span></a>`).join('');
 
 /* rooms */
 let filter='all';
