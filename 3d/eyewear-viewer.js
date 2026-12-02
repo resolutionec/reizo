@@ -565,6 +565,8 @@ root.add(frame5);
 /* ---------- materials by state + highlight ---------- */
 const hiCache=new Map();
 const hi=(m)=>{if(!hiCache.has(m)){const c=m.clone();c.emissive=new THREE.Color(0xb08a52);c.emissiveIntensity=.45;hiCache.set(m,c)}return hiCache.get(m)};
+const hiLensCache=new Map();
+const hiLens=(m)=>{if(!hiLensCache.has(m)){const c=m.clone();c.emissive=new THREE.Color(0xb08a52);c.emissiveIntensity=.55;hiLensCache.set(m,c)}return hiLensCache.get(m)};
 function applyMaterials(){
   const c=window.PV?.cfg||{},w=c.way||'teal',w5=c.way5||'pw-violet',fin=WAYS5[w5].fin,p=window.PV?.part;
   const vw=String(window.PV?.view||''),show5=vw==='object-m5006'||(!vw.startsWith('object')&&(c.model||'m5006')==='m5006');
@@ -573,7 +575,12 @@ function applyMaterials(){
     if(r.startsWith('k:')){const k=r.slice(2);base=k==='lens'?M5.lens[w5]:(k==='dark'||k==='tip'||k==='pad')?M5[k]:M5[k][fin]}
     else base=r==='lens'?M.lens:r==='dark'?M.dark:M[r][w];
     const lensy=r==='lens'||r==='k:lens'||r==='k:pad';
-    m.material=p&&m.userData.part===p&&!lensy?hi(base):base}
+    const isLens=r==='lens'||r==='k:lens'; // lens highlight: a softer brass glow so the tint stays readable (pads stay unhighlighted)
+    const on=!!(p&&m.userData.part===p&&(!lensy||isLens));
+    m.material=on?(isLens?hiLens(base):hi(base)):base;
+    if(isLens){ // brass outline traced around the lens edge while the lens is highlighted
+      if(on&&!m.userData.hiEdge){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,35),new THREE.LineBasicMaterial({color:0xb08a52,transparent:true,opacity:.95}));e.renderOrder=3;e.raycast=()=>{};m.add(e);m.userData.hiEdge=e}
+      if(m.userData.hiEdge)m.userData.hiEdge.visible=on}}
 }
 applyMaterials();
 
