@@ -31,3 +31,4 @@ Paste this into the new project's `CLAUDE.md`. Copy `docs/` and `TRACING-AND-TOL
 - New models start from `docs/new-model-intake.md`: confirm rights, specs and the full photo set before tracing.
 - Don't trace or copy other brands' frame designs without the maker's permission.
 - Verify visual changes by rendering in headless Chrome (desktop 1280 and mobile 390) before publishing, and check for horizontal overflow.
+- Test with the site's real web fonts loaded (route the Google Fonts request to local `@fontsource` copies; `tools/test/real-fonts.js` does this). Headless Chrome without them uses a stand-in typeface, and text measurements are off by a few pixels.

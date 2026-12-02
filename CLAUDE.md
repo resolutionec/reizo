@@ -24,4 +24,5 @@ Conventions:
 - Hero model toggle: M5006 (default, rimless sun, five frame/lens colourways, default Palladium White / Café Violet Gradient) and M3171 (four enamel/metal colourways, default Teal / Antique Gold). Each model has its own product page (`#object-m3171`, `#object-m5006`). Serve over HTTP to test: the viewer is a separate module file.
 - Don't trace or copy other brands' frame designs. M3171 and M5006 are traced with the maker's permission (reseller account).
 - Verify visual changes by rendering in headless Chrome (desktop 1280 and mobile 390) before publishing. Check for horizontal overflow.
+- Test with the real fonts. The sandbox can't reach Google Fonts, so headless Chrome falls back to a stand-in typeface and text measurements (button centring, wraps, widths) come out wrong. Call `tools/test/real-fonts.js` on the page before `goto`, wait for `document.fonts.ready`, and confirm Courier Prime and League Spartan are in the loaded font list. See README › Testing.
 - After each change: commit, push to `origin main`, and republish the claude.ai preview artifact.
