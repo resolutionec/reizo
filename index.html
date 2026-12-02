@@ -128,9 +128,9 @@ a.work:hover .pic img{transform:scale(1.04)}
 .work .empty{background:var(--wall);border:1px dashed var(--hair);font-size:13px;color:var(--mute)}
 .work .label{font-size:14px}
 .center{text-align:center}
-.btn{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--line);padding:8px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:none;cursor:pointer}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.solid{background:var(--ink);color:var(--bg)}.btn.solid:hover{background:var(--brass);border-color:var(--brass);color:#fff}
+/* one button style site-wide: dark pill, purple on hover (from the contact page) */
+.btn,.cb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:0;border-radius:99px;background:#1c1b19;color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover,.btn:focus-visible,.cb-btn:hover,.cb-btn:focus-visible{background:#5a4796;color:#fff;outline:none}
 
 /* object */
 .crumb{font-size:13px;padding:6px 0 0;letter-spacing:.04em}
@@ -217,17 +217,12 @@ form{display:flex;flex-direction:column;gap:6px}
 .cb-note::placeholder{color:rgba(28,27,25,.5)}
 .cb-note:focus{outline:none;border-bottom-color:var(--pu)}
 .cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
-.cb-btn{text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border:0;border-radius:99px;background:#1c1b19;color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
-.cb-btn:hover,.cb-btn:focus-visible{background:var(--pu);outline:none}
-.cb-btn.ghost{background:transparent;color:#1c1b19;border:1.5px solid #1c1b19}
-.cb-btn.ghost:hover{background:#1c1b19;color:#fff}
 .cb-chk{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;min-height:44px}
 .cb-chk input{width:18px;height:18px;accent-color:var(--pu);margin:0}
 .cb-err{font-size:13px;margin:12px 0 0;min-height:1em;color:#5a1414}
 .cb-done{margin-top:26px;background:#fff;border-radius:14px;padding:18px 20px;font-size:14px;box-shadow:inset 4px 0 0 var(--pu)}
 .cb-done[hidden]{display:none}
 .cb-done .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.cb-done .cb-btn.ghost{border-color:#1c1b19}
 .cb-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:56px 0 90px;font-size:14px}
 @media(max-width:760px){.cb-grid{grid-template-columns:1fr}.cb-spacer{display:none}.cb-err:empty{display:none}.cb-side{order:2}.cb-sent{line-height:1.75}}
 
@@ -392,7 +387,7 @@ form{display:flex;flex-direction:column;gap:6px}
     </ul></div>
     </div>
     <p class="spec-statement">Rimless titanium sunglasses in <span data-name="way5">Palladium White / Café Violet Gradient</span>: sun lenses held by engraved, bolted mounts, an open-slotted engraved bridge, and slim fluted temples finished with engraved collars.</p>
-    <a class="btn solid" href="#visit" id="enquire5">Enquire about M5006</a>
+    <a class="btn" href="#visit" id="enquire5">Enquire about M5006</a>
   </section>
   <div class="caps" style="padding-top:20px">Sample photographs</div>
   <div class="views">
@@ -434,7 +429,7 @@ form{display:flex;flex-direction:column;gap:6px}
     </ul></div>
     </div>
     <p class="spec-statement">A round titanium optical frame in <span data-name="way">Teal / Antique Gold</span>: an enamel-ringed rim on an engraved side band, a hand-engraved bridge, and slim colored temples ending in open teardrop tips.</p>
-    <a class="btn solid" href="#visit" id="enquire">Enquire about M3171</a>
+    <a class="btn" href="#visit" id="enquire">Enquire about M3171</a>
   </section>
   <div class="caps" style="padding-top:20px">Sample photographs</div>
   <div class="views">
@@ -504,7 +499,7 @@ form{display:flex;flex-direction:column;gap:6px}
     <details><summary><span>07</span><h3>What about warranty and repairs?</h3></summary><div class="body"><p>Warranty claims and replacement parts are handled through Reizo with the maker. Keep your order details and get in touch.</p></div></details>
     <details><summary><span>08</span><h3>How do I start an enquiry?</h3></summary><div class="body"><p>Use the enquiry form on the Contact page, or email info@reizo.example with the models you have in mind and your quantities.</p></div></details>
   </div>
-  <div class="center" style="padding:56px 0 110px"><p style="margin:0 0 18px">Still have a question?</p><a class="btn solid" href="#visit">Send an enquiry</a></div>
+  <div class="center" style="padding:56px 0 110px"><p style="margin:0 0 18px">Still have a question?</p><a class="btn" href="#visit">Send an enquiry</a></div>
 </section>
 
 <!-- VISIT -->
@@ -518,7 +513,7 @@ form{display:flex;flex-direction:column;gap:6px}
           <p class="cb-sent">My name is <label class="sr" for="b-name">Your name</label><input id="b-name" name="name" placeholder="your name" autocomplete="name" required data-fit>
             from <label class="sr" for="b-co">Brand or company</label><input id="b-co" name="company" placeholder="your brand" autocomplete="organization" data-fit>.
             I&rsquo;m interested in <label class="sr" for="b-re">Interested in</label><select id="b-re" name="re" data-fit><option>the full collection</option><option>your acetate frames</option><option>your titanium frames</option><option>your mixed material frames</option><option>custom accessories</option></select>
-            and I&rsquo;d like to talk about <label class="sr" for="b-type">Enquiry type</label><select id="b-type" name="type" data-fit><option>a wholesale order</option><option>stock and availability</option><option>developing our own frames</option><option>a licensing agreement</option><option>something else</option></select>.
+            and I&rsquo;d like to talk about <label class="sr" for="b-type">Enquiry type</label><select id="b-type" name="type" data-fit><option>a wholesale order</option><option>a licensing agreement</option><option>stock and availability</option><option>developing our own frames</option><option>something else</option></select>.
             Reach me at <label class="sr" for="b-mail">Email</label><input id="b-mail" name="email" type="email" placeholder="email address" autocomplete="email" required data-fit>
             or <label class="sr" for="b-tel">Phone (optional)</label><input id="b-tel" name="phone" type="tel" placeholder="phone" autocomplete="tel" data-fit>.</p>
           <label class="sr" for="b-msg">Anything else (optional)</label><textarea class="cb-note" id="b-msg" name="message" rows="1" placeholder="Anything else? (optional)"></textarea>
@@ -531,7 +526,7 @@ form{display:flex;flex-direction:column;gap:6px}
         <div class="cb-spacer"></div>
         <div class="cb-done" id="b-done" hidden>
           Your enquiry is ready to send to <b>info@reizo.example</b>. Open it in your email app, or copy it and paste it into an email.
-          <div class="row"><a class="cb-btn" id="b-mailto" href="#">Open in email app</a><button class="cb-btn ghost" id="b-copy" type="button">Copy enquiry</button></div>
+          <div class="row"><a class="cb-btn" id="b-mailto" href="#">Open in email app</a><button class="cb-btn" id="b-copy" type="button">Copy enquiry</button></div>
           <p class="small" id="b-copied" style="margin:10px 0 0;color:#1c1b19"></p>
         </div>
       </div>
