@@ -241,18 +241,20 @@ form{display:flex;flex-direction:column;gap:6px}
 .nextpage:hover .np-a,.nextpage:focus-visible .np-a{color:#5a4796;transform:translateX(6px)}
 .nextpage:focus-visible{outline:none}
 .nextpage[hidden]{display:none}
-.totop{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:20px;cursor:pointer;color:#1c1b19;
+.totop{position:fixed;right:max(16px,2.6vw);bottom:max(18px,3vh);z-index:60;opacity:0;visibility:hidden;translate:0 14px;pointer-events:none;width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:20px;cursor:pointer;color:#1c1b19;
   background:linear-gradient(150deg,rgba(246,243,252,.85),rgba(221,211,239,.62));
   -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
   border:1px solid rgba(255,255,255,.85);
   box-shadow:0 10px 30px rgba(40,30,80,.14),0 2px 6px rgba(40,30,80,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(90,71,150,.10),inset 0 0 0 1px rgba(90,71,150,.10);
-  transition:background .3s ease,box-shadow .3s ease,color .2s,transform .2s ease}
+  transition:background .3s ease,box-shadow .3s ease,color .2s,transform .2s ease,opacity .35s ease,translate .35s ease,visibility 0s linear .35s}
+.totop.show{opacity:1;visibility:visible;translate:0 0;pointer-events:auto;transition:background .3s ease,box-shadow .3s ease,color .2s,transform .2s ease,opacity .35s ease,translate .35s ease,visibility 0s}
 .totop svg{width:24px;height:24px;display:block}
 .totop:hover,.totop:focus-visible{outline:none;color:#5a4796;transform:translateY(-2px);
   background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(233,227,245,.10));
   box-shadow:0 14px 36px rgba(40,30,80,.18),0 2px 6px rgba(40,30,80,.08),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(90,71,150,.12),inset 0 0 0 1px rgba(90,71,150,.22)}
 .totop:active{transform:translateY(0)}
-@media(max-width:600px){.pagenav{justify-content:space-between}.totop{width:56px;height:56px;border-radius:18px}}
+@media(max-width:600px){.totop{width:52px;height:52px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.totop{translate:none}}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 0 28px;border-top:1.5px solid var(--line);font-size:13px;letter-spacing:.06em}
 
 @media(max-width:900px){
@@ -562,8 +564,8 @@ form{display:flex;flex-direction:column;gap:6px}
 
 <div class="pagenav" aria-label="Page navigation">
   <a class="nextpage" id="next-page" href="#room-acetate"><span class="np-k">Next</span><span class="np-t" id="next-title">Collection</span><span class="np-a" aria-hidden="true">→</span></a>
-  <button class="totop" id="to-top" type="button" aria-label="Back to top of page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 </div>
+<button class="totop" id="to-top" type="button" aria-label="Back to top of page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <footer class="foot"><span>Be Original, Always Innovate</span><span>© Reizo</span></footer>
 </div>
 
@@ -700,6 +702,10 @@ const np=document.getElementById('next-page'),nt=document.getElementById('next-t
 const paintNext=()=>{const h=String(PV.view||'home');const k=h.startsWith('room-')||h.startsWith('object')?'collection':h;const n=NEXT[k];
   np.hidden=!n;if(n){nt.textContent=n[0];np.href=n[1];np.setAttribute('aria-label','Next page: '+n[0])}};
 addEventListener('pv:route',paintNext);
+const tt=document.getElementById('to-top');
+const showTop=()=>{const past=scrollY>document.documentElement.scrollHeight*.17; /* appears once the visitor has scrolled past 17% of the page's total height */
+  if(past!==tt.classList.contains('show')){tt.classList.toggle('show',past);if(!past&&document.activeElement===tt)tt.blur()}};
+addEventListener('scroll',showTop,{passive:true});addEventListener('resize',showTop);addEventListener('pv:route',()=>requestAnimationFrame(showTop));
 document.getElementById('to-top').addEventListener('click',()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(window.__lenis)window.__lenis.scrollTo(0,{duration:reduce?0:1.2,immediate:reduce});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   document.querySelector('.brand')?.focus({preventScroll:true})});
