@@ -300,6 +300,34 @@ form{display:flex;flex-direction:column;gap:6px}
   .cfg-k{width:56px}
   .tabs{justify-content:flex-start}
 }
+/* inspect page: free zoom, pan, no auto-rotate */
+.insp{padding:0 0 56px}
+.insp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 28px;padding:22px 0 18px}
+.insp-head p{margin:0}
+.insp-stage{position:relative;height:clamp(400px,68vh,760px);border:1px solid var(--hair);background:#fff;overflow:hidden;scroll-margin-top:16px}
+.insp-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.insp-poster{position:absolute;inset:0;margin:auto;max-width:82%;max-height:82%;object-fit:contain;opacity:.35}
+.no-gl .insp-poster{opacity:1}.is-ready .insp-poster,.is-ready .insp-status{display:none}
+.insp-status{position:absolute;left:16px;right:16px;bottom:58px;margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.insp-scale{position:absolute;left:16px;bottom:14px;z-index:2;font-size:13px;line-height:1.2;color:var(--mute);pointer-events:none;visibility:hidden}
+.insp-scale i{display:block;height:6px;margin-top:4px;border:1.5px solid var(--line);border-top:0}
+.is-ready .insp-scale{visibility:visible}
+.insp-zoom{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:6px}
+.insp-zoom button{width:44px;height:44px;padding:0;border:1px solid var(--hair);background:#fff;font-size:20px;line-height:1;cursor:pointer}
+.insp-zoom button:hover{border-color:var(--ink)}
+.insp-help{margin:10px 0 0}
+.insp-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 26px;align-items:center;padding:26px 0 30px}
+.insp-rows .cfg-k{white-space:nowrap}
+.insp-btns{display:flex;flex-wrap:wrap;gap:8px}
+.insp-btns .mbtn{min-height:44px;padding:5px 15px}
+.insp-ways{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
+.insp-ways .swatch{width:44px;height:44px}.insp-ways .swatch i{width:22px;height:22px}
+.insp-ways .sw{min-width:0;gap:2px}
+.insp-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;margin:0;padding:26px 0 0;border-top:1.5px solid var(--line)}
+.insp-facts dt{font-size:13px;color:var(--mute)}
+.insp-facts dd{margin:4px 0 0;font:600 26px/1.1 "League Spartan",sans-serif}
+@media(max-width:900px){.insp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.insp-rows{grid-template-columns:1fr;gap:8px}.insp-rows>*+.cfg-k{margin-top:12px}.insp-stage{height:clamp(340px,56vh,520px)}}
 @media(prefers-reduced-motion:reduce){[data-slide]{transform:none!important;opacity:1!important}.reveal{opacity:1;transform:none;transition:none}.view{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -467,6 +495,28 @@ form{display:flex;flex-direction:column;gap:6px}
   <div class="pager"><a href="#room-titanium">← Room II · Titanium</a><a href="#object-m5006">M5006 →</a></div>
 </section>
 
+<!-- INSPECT: VESPER -->
+<section class="view" data-view="inspect-vesper">
+  <div class="crumb"><a href="#room-acetate">COLLECTION</a> / <a href="#room-acetate">I ACETATE</a> / VESPER</div>
+  <div class="insp" data-inspect data-glb="assets/3d/vesper/vesper.glb?v=1" data-bytes="3765912">
+    <div class="insp-head"><h1>Inspect Vesper</h1><p class="small">Acetate frame, fluted silver inlays, embedded wire core</p></div>
+    <div class="insp-stage" tabindex="0" role="group" aria-label="Vesper 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
+      <img class="insp-poster" src="img/vesper-front.jpg?v=1" alt="Vesper frame in caramel tortoise, front view">
+      <p class="insp-status" role="status">Hanging the work…</p>
+      <div class="insp-scale" aria-hidden="true"><span>10 mm</span><i></i></div>
+      <div class="insp-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <p class="small insp-help">Drag to turn. Scroll or pinch to zoom. Right-drag or use two fingers to move. Double-click a spot to go closer.</p>
+    <div class="insp-rows">
+      <span class="cfg-k" id="insp-c">Color</span><div class="insp-ways" role="group" aria-labelledby="insp-c"><div class="sw"><button class="swatch" type="button" data-way="caramel" title="Caramel Tortoise" aria-label="Color: Caramel Tortoise" aria-pressed="true"><i style="background:radial-gradient(circle at 30% 30%,#7b431c 0 20%,transparent 42%),radial-gradient(circle at 72% 68%,#96571f 0 18%,transparent 40%),#d3a868"></i></button><button class="swatch" type="button" data-way="black" title="Matte Black" aria-label="Color: Matte Black" aria-pressed="false"><i style="background:#1a1a1b"></i></button><button class="swatch" type="button" data-way="green" title="Bottle Green" aria-label="Color: Bottle Green" aria-pressed="false"><i style="background:#0f5a34"></i></button><button class="swatch" type="button" data-way="gunmetal" title="Crystal Gunmetal" aria-label="Color: Crystal Gunmetal" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9b1b8,#6f7880)"></i></button></div><span class="small insp-way">Caramel Tortoise</span></div>
+      <span class="cfg-k" id="insp-d">Details</span><div class="insp-btns" role="group" aria-labelledby="insp-d"><button class="mbtn" type="button" data-go="corner" aria-pressed="false">Corner inlay</button><button class="mbtn" type="button" data-go="bridge" aria-pressed="false">Bridge</button><button class="mbtn" type="button" data-go="core" aria-pressed="false">Wire core</button><button class="mbtn" type="button" data-go="hinge" aria-pressed="false">Hinge</button><button class="mbtn" type="button" data-go="lens" aria-pressed="false">Lens</button></div>
+      <span class="cfg-k" id="insp-v">Views</span><div class="insp-btns" role="group" aria-labelledby="insp-v"><button class="mbtn" type="button" data-go="angle" aria-pressed="false">Three-quarter</button><button class="mbtn" type="button" data-go="front" aria-pressed="false">Front</button><button class="mbtn" type="button" data-go="side" aria-pressed="false">Side</button><button class="mbtn" type="button" data-go="back" aria-pressed="false">Back</button><button class="mbtn" type="button" data-go="top" aria-pressed="false">Top</button></div>
+    </div>
+    <dl class="insp-facts"><div><dt>Eye size</dt><dd>55mm</dd></div><div><dt>Bridge size</dt><dd>16mm</dd></div><div><dt>Temple length</dt><dd>145mm</dd></div><div><dt>Lens opening</dt><dd>53.5 × 39mm</dd></div><div><dt>Front width</dt><dd>141.5mm</dd></div></dl>
+    <p class="small" style="margin:20px 0 0">Shape and sizes come from the factory drawing. Colors, metal finish and hinge are concept renders until a sample is approved.</p>
+  </div>
+</section>
+
 <!-- ATELIER -->
 <section class="view" data-view="atelier">
   <div class="two">
@@ -578,7 +628,7 @@ const ROOMS=[
   {id:'accessory',n:'IV',l:'Accessory',t:'Eyewear Accessory',s:'Hinges, components & accessories',f:false}];
 const alt=(m)=>['sun','optical','sun','optical','sun','optical','sun','optical','sun'].map(k=>({type:k,t:`${m} ${k==='sun'?'sunglasses':'optical'}`}));
 const WORKS={
-  acetate:alt('Acetate').map(w=>({...w,img:'img/acetate-dita-front.jpg'})),
+  acetate:[{no:'Vesper',t:'Acetate optical frame, fluted silver inlays',type:'optical',img:'img/vesper-front.jpg?v=1',href:'#inspect-vesper'},...alt('Acetate').slice(1).map(w=>({...w,img:'img/acetate-dita-front.jpg'}))],
   titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:alt('Mixed material').map(w=>({...w,img:'img/mixed-front.jpg?v=2'})),
   accessory:['Hinge component','Spring hinge','Temple core','Temple tip','Nose pad','Screw kit','Brow bar plate','Case','Cleaning cloth'].map(t=>({type:'comp',t,img:'img/accessory-case-front.jpg'}))};
 const MODELS=[['m5006','M5006'],['m3171','M3171']];
@@ -709,7 +759,7 @@ document.addEventListener('click',e=>{if(isOpen()&&!e.target.closest('.nav nav')
 {
 const NEXT={home:['Collection','#room-acetate'],collection:['Atelier','#atelier'],atelier:['Process','#process'],process:['Journal','#journal'],journal:['FAQ','#faq'],faq:['Contact','#visit']};
 const np=document.getElementById('next-page'),nt=document.getElementById('next-title');
-const paintNext=()=>{const h=String(PV.view||'home');const k=h.startsWith('room-')||h.startsWith('object')?'collection':h;const n=NEXT[k];
+const paintNext=()=>{const h=String(PV.view||'home');const k=h.startsWith('room-')||h.startsWith('object')||h.startsWith('inspect')?'collection':h;const n=NEXT[k];
   np.hidden=!n;if(n){nt.textContent=n[0];np.href=n[1];np.setAttribute('aria-label','Next page: '+n[0])}};
 addEventListener('pv:route',paintNext);
 const tt=document.getElementById('to-top');
@@ -726,7 +776,7 @@ const route=()=>{
   if(h.startsWith('room-')){key='room';PV.room=h.slice(5);if(!ROOMS.some(r=>r.id===PV.room))PV.room='acetate';filter='all';renderRoom(PV.room)}
   let v=document.querySelector(`[data-view="${key}"]`);if(!v){h='home';v=document.querySelector('[data-view=home]')}
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));
-  const nav=h.startsWith('room-')||h.startsWith('object')?'collection':h;
+  const nav=h.startsWith('room-')||h.startsWith('object')||h.startsWith('inspect')?'collection':h;
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(h==='visit'&&PV.re){window.__prefillB(PV.re.split(' · ')[0]);PV.re=null}
   setMore(false);moreBtn.classList.toggle('cur',['journal','faq','visit'].includes(nav));
@@ -777,5 +827,6 @@ addEventListener('resize',collect);arm();
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module" src="3d/eyewear-viewer.js?v=20261201f"></script>
+<script type="module" src="3d/vesper-viewer.js?v=1"></script>
 </body>
 </html>

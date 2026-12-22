@@ -9,6 +9,9 @@ Colourways (fixed SKUs): Teal / Antique Gold (default), Black / Gold, Black / Si
 
 Tracing scripts: `tools/*.py`. Model code: `3d/eyewear-viewer.js` (both models; the Resolution Eyecare export of 2026-12-01, see `docs/rec-export/`). Serve over HTTP to test.
 
+## Vesper inspect page
+`#inspect-vesper` (linked from the Acetate room) is a close-inspection viewer: `3d/vesper-viewer.js` loads `assets/3d/vesper/vesper.glb` (quantized GLB in metres, one mesh per named part: front, temple, core, lens, inlay_bridge, inlay_corner, hinge). The model is built from the factory DWG, not traced from photos. It loads only when the page is opened, has no auto-rotate, and draws only when something moves. Colorways are set in `WAYS`, camera views in `VIEWS`. Bump `?v=` on the script and the GLB when they change, and update `data-bytes` with the GLB's size. Concept until confirmed: colors, silver finish, rib size, hinge detail.
+
 ## Placeholders to replace
 Contact email (`info@reizo.example`; no public address or phone), Atelier location/founded and portrait, Process step 01 and FAQ copy (still reseller wording), tagline, other collection works and an optical acetate photo.
 
