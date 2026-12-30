@@ -13,7 +13,10 @@ const FOV=26,BRASS=new THREE.Color(0xb08a52);
 
 /* ---------- colorways: frame color, lens tint and how dark the lens looks (no transmission: it shimmers on phones) ---------- */
 const WAYS={
-  black:{name:'Matte Black, gray lenses',frame:0x1b1b1d,lens:0x222427,tint:.8}};
+  black:{name:'Matte Black, gray lenses',frame:0x1b1b1d,lens:0x222427,tint:.8},
+  ruby:{name:'Matte Black, Ruby Sunset lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:1}};
+// Ruby Sunset mirror: the color you see depends on the angle, violet straight on, then rose, ruby and orange (sampled from the owner's reference photos)
+const MIRROR={on:{value:0},ramp:{value:[0x8a5594,0x996388,0x98445a,0x9e4d46].map(c=>new THREE.Color(c))}};
 
 /* ---------- views: direction from the target (front = +z), target in mm, width of the area shown in mm ---------- */
 const ALL=[0,-13,-62];
@@ -32,10 +35,18 @@ const mats={
   metal:std({color:0x6d6e70,metalness:1,roughness:.34,envMapIntensity:.9}),
   pad:std({color:0xe9edec,roughness:.62,transparent:true,opacity:.86,envMapIntensity:.7}), // frosted: writes depth, so it sits right on both sides of the dark lens
   lens:std({roughness:.29,transparent:true,clearcoat:.8,clearcoatRoughness:.27,envMapIntensity:.85,depthWrite:false})};
-mats.lens.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float edge=pow(1.-saturate(abs(dot(normalize(vViewPosition),normal))),3.);
+mats.lens.onBeforeCompile=s=>{s.uniforms.mirrorOn=MIRROR.on;s.uniforms.ramp=MIRROR.ramp;
+  s.fragmentShader='uniform float mirrorOn;uniform vec3 ramp[4];\n'+s.fragmentShader.replace('#include <opaque_fragment>',`float nv=saturate(abs(dot(normalize(vViewPosition),normal))),edge=pow(1.-nv,3.);
 diffuseColor.a=clamp(mix(diffuseColor.a,1.,edge*.8),0.,1.);
+if(mirrorOn>.5){ // coating on the outside face only: the inside and the cut edge stay gray
+  vec3 wn=inverseTransformDirection(normal,viewMatrix),wp=cameraPosition-inverseTransformDirection(vViewPosition,viewMatrix)*length(vViewPosition);
+  float outer=smoothstep(.45,.6,dot(wn,vec3(sign(wp.x)*.457,0.,.889)));
+  float t=acos(nv)/1.5708;vec3 c=mix(ramp[0],ramp[1],smoothstep(.08,.27,t));c=mix(c,ramp[2],smoothstep(.24,.42,t));c=mix(c,ramp[3],smoothstep(.42,.7,t));
+  float l=dot(outgoingLight-totalEmissiveRadiance,vec3(.2126,.7152,.0722));
+  outgoingLight=mix(outgoingLight,c*(.66+1.9*l)+vec3(l*.16)+totalEmissiveRadiance,outer);diffuseColor.a=mix(diffuseColor.a,.95,outer);
+}
 #include <opaque_fragment>`)}; // darker where you look along the lens
-mats.lens.customProgramCacheKey=()=>'sunlens';
+mats.lens.customProgramCacheKey=()=>'sunlens-mirror';
 
 function lightbox(){ // product-photo light tent: pale all round, soft boxes above, left, right and behind, dark strips so metal has something to reflect
   const s=new THREE.Scene(),b=(c,w,h,p)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c,c,c),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);s.add(m)};
@@ -45,7 +56,7 @@ function lightbox(){ // product-photo light tent: pale all round, soft boxes abo
   return s;
 }
 function paint(){
-  const w=WAYS[way];for(const m of frames)m.color.set(w.frame);for(const o of meshes.lens)for(const m of [o.userData.base,o.userData.hi]){m.color.set(w.lens);m.opacity=w.tint}
+  const w=WAYS[way];for(const m of frames)m.color.set(w.frame);for(const o of meshes.lens)for(const m of [o.userData.base,o.userData.hi]){m.color.set(w.lens);m.opacity=w.tint}MIRROR.on.value=w.mirror?1:0;
   ui('[data-way]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===way));
   ui('.insp-way').forEach(e=>e.textContent=w.name);dirty=true;
 }

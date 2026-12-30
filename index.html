@@ -549,7 +549,7 @@ form{display:flex;flex-direction:column;gap:6px}
 <section class="view" data-view="kf26-065">
   <div class="crumb"><a href="#room-metal">COLLECTION</a> / <a href="#room-metal">III MIXED MATERIALS</a> / KF26-065</div>
   <div class="insp" data-inspect="kf26-065" data-glb="assets/3d/kf26-065/kf26-065.glb?v=4" data-bytes="1451776">
-    <div class="insp-head"><h1>KF26-065</h1><p class="small">Rimless wrap sunglasses in matte black TR90, with gray lenses and frosted silicone nose pads</p></div>
+    <div class="insp-head"><h1>KF26-065</h1><p class="small">Rimless wrap sunglasses in matte black TR90, with gray or Ruby Sunset mirror lenses and frosted silicone nose pads</p></div>
     <div class="insp-stage" tabindex="0" role="group" aria-label="KF26-065 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
       <img class="insp-poster" src="img/kf26-065-hero.jpg?v=4" alt="KF26-065 sunglasses in matte black with gray lenses, three-quarter view">
       <p class="insp-status" role="status">Hanging the work…</p>
@@ -558,7 +558,7 @@ form{display:flex;flex-direction:column;gap:6px}
     </div>
     <p class="small insp-help">Drag to turn. Scroll or pinch to zoom. Right-drag or use two fingers to move. Double-click a spot to go closer.</p>
     <div class="insp-rows">
-      <span class="cfg-k" id="insp-kc">Color</span><div class="insp-ways" role="group" aria-labelledby="insp-kc"><div class="sw"><button class="swatch" type="button" data-way="black" title="Matte Black, gray lenses" aria-label="Color: Matte Black, gray lenses" aria-pressed="true"><i style="background:#1b1b1d"></i></button></div><span class="insp-way" aria-live="polite">Matte Black, gray lenses</span></div>
+      <span class="cfg-k" id="insp-kc">Color</span><div class="insp-ways" role="group" aria-labelledby="insp-kc"><div class="sw"><button class="swatch" type="button" data-way="black" title="Matte Black, gray lenses" aria-label="Color: Matte Black, gray lenses" aria-pressed="true"><i style="background:#1b1b1d"></i></button><button class="swatch" type="button" data-way="ruby" title="Matte Black, Ruby Sunset lenses" aria-label="Color: Matte Black, Ruby Sunset lenses" aria-pressed="false"><i style="background:radial-gradient(circle at 58% 58%,#9c62a4 0 28%,#ab7baa 48%,#a55769 72%,#a95650 100%)"></i></button></div><span class="insp-way" aria-live="polite">Matte Black, gray lenses</span></div>
       <span class="cfg-k" id="insp-kd">Details</span><div class="insp-btns" role="group" aria-labelledby="insp-kd"><button class="mbtn" type="button" data-go="bridge" aria-pressed="false">Bridge</button><button class="mbtn" type="button" data-go="hinge" aria-pressed="false">Hinge</button><button class="mbtn" type="button" data-go="pads" aria-pressed="false">Nose pads</button><button class="mbtn" type="button" data-go="lens" aria-pressed="false">Lens</button><button class="mbtn" type="button" data-go="temple" aria-pressed="false">Temple</button><button class="mbtn" type="button" data-go="tip" aria-pressed="false">Temple tip</button></div>
       <span class="cfg-k" id="insp-kv">Views</span><div class="insp-btns" role="group" aria-labelledby="insp-kv"><button class="mbtn" type="button" data-go="angle" aria-pressed="false">Three-quarter</button><button class="mbtn" type="button" data-go="front" aria-pressed="false">Front</button><button class="mbtn" type="button" data-go="side" aria-pressed="false">Side</button><button class="mbtn" type="button" data-go="back" aria-pressed="false">Back</button><button class="mbtn" type="button" data-go="top" aria-pressed="false">Top</button></div>
     </div>
@@ -897,7 +897,7 @@ const VIEWERS=[
   {src:'./3d/eyewear-viewer.js?v=20261230a',when:v=>v==='home'||v.startsWith('object-'),root:()=>document.body,ready:()=>document.body.classList.contains('has3d')},
   {src:'./3d/vesper-viewer.js?v=3',when:v=>v==='vesper',root:()=>document.querySelector('[data-view=vesper] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
   {src:'./3d/jz61202-viewer.js?v=6',when:v=>v==='jz61202',root:()=>document.querySelector('[data-view=jz61202] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
-  {src:'./3d/kf26-065-viewer.js?v=1',when:v=>v==='kf26-065',root:()=>document.querySelector('[data-view=kf26-065] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
+  {src:'./3d/kf26-065-viewer.js?v=2',when:v=>v==='kf26-065',root:()=>document.querySelector('[data-view=kf26-065] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
 const STALL_MS=20000;
 const giveUp=(v)=>{const r=v.root();if(!r||v.ready(r))return;
   if(r===document.body){r.classList.add('no3d');return}
