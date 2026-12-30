@@ -545,6 +545,29 @@ form{display:flex;flex-direction:column;gap:6px}
   </div>
 </section>
 
+<!-- INSPECT: KF26-065 -->
+<section class="view" data-view="kf26-065">
+  <div class="crumb"><a href="#room-metal">COLLECTION</a> / <a href="#room-metal">III MIXED MATERIALS</a> / KF26-065</div>
+  <div class="insp" data-inspect="kf26-065" data-glb="assets/3d/kf26-065/kf26-065.glb?v=1" data-bytes="934052">
+    <div class="insp-head"><h1>KF26-065</h1><p class="small">Rimless wrap sunglasses in matte black TR90, with gray lenses and frosted silicone nose pads</p></div>
+    <div class="insp-stage" tabindex="0" role="group" aria-label="KF26-065 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
+      <img class="insp-poster" src="img/kf26-065-hero.jpg?v=1" alt="KF26-065 sunglasses in matte black with gray lenses, three-quarter view">
+      <p class="insp-status" role="status">Hanging the work…</p>
+      <div class="insp-scale" aria-hidden="true"><span>10 mm</span><i></i></div>
+      <div class="insp-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <p class="small insp-help">Drag to turn. Scroll or pinch to zoom. Right-drag or use two fingers to move. Double-click a spot to go closer.</p>
+    <div class="insp-rows">
+      <span class="cfg-k" id="insp-kc">Color</span><div class="insp-ways" role="group" aria-labelledby="insp-kc"><div class="sw"><button class="swatch" type="button" data-way="black" title="Matte Black, gray lenses" aria-label="Color: Matte Black, gray lenses" aria-pressed="true"><i style="background:#1b1b1d"></i></button></div><span class="insp-way" aria-live="polite">Matte Black, gray lenses</span></div>
+      <span class="cfg-k" id="insp-kd">Details</span><div class="insp-btns" role="group" aria-labelledby="insp-kd"><button class="mbtn" type="button" data-go="bridge" aria-pressed="false">Bridge</button><button class="mbtn" type="button" data-go="hinge" aria-pressed="false">Hinge</button><button class="mbtn" type="button" data-go="pads" aria-pressed="false">Nose pads</button><button class="mbtn" type="button" data-go="lens" aria-pressed="false">Lens</button><button class="mbtn" type="button" data-go="temple" aria-pressed="false">Temple</button><button class="mbtn" type="button" data-go="tip" aria-pressed="false">Temple tip</button></div>
+      <span class="cfg-k" id="insp-kv">Views</span><div class="insp-btns" role="group" aria-labelledby="insp-kv"><button class="mbtn" type="button" data-go="angle" aria-pressed="false">Three-quarter</button><button class="mbtn" type="button" data-go="front" aria-pressed="false">Front</button><button class="mbtn" type="button" data-go="side" aria-pressed="false">Side</button><button class="mbtn" type="button" data-go="back" aria-pressed="false">Back</button><button class="mbtn" type="button" data-go="top" aria-pressed="false">Top</button></div>
+    </div>
+    <dl class="insp-facts"><div><dt>Eye size</dt><dd>63mm</dd></div><div><dt>Bridge size</dt><dd>13.8mm</dd></div><div><dt>Temple length</dt><dd>140mm</dd></div><div><dt>Frame width</dt><dd>139mm</dd></div><div><dt>Lens thickness</dt><dd>2mm</dd></div></dl>
+    <p class="small" style="margin:20px 0 0">Shape and sizes come from the factory drawing. Colors and finishes are shown digitally and are confirmed with a physical sample.</p>
+    <a class="btn insp-enq" href="#visit" data-enq="KF26-065" style="margin-top:22px">Enquire about KF26-065</a>
+  </div>
+</section>
+
 <!-- ATELIER -->
 <section class="view" data-view="atelier">
   <div class="two">
@@ -655,11 +678,11 @@ const ROOMS=[
   {id:'titanium',n:'II',l:'Titanium',t:'Titanium Frames',s:'Titanium optical / Titanium sunglasses',f:true},
   {id:'metal',n:'III',l:'Mixed Materials',t:'Mixed Material Frames',s:'Mixed material optical / Mixed material sunglasses',f:true},
   {id:'accessory',n:'IV',l:'Accessory',t:'Eyewear Accessory',s:'Hinges, components & accessories',f:false}];
-const FRAMES=['vesper','jz61202']; // frames with their own 3D page, at #<model name>
+const FRAMES=['vesper','jz61202','kf26-065']; // frames with their own 3D page, at #<model name>
 const alt=(m)=>['sun','optical','sun','optical','sun','optical','sun','optical','sun'].map(k=>({type:k,t:`${m} ${k==='sun'?'sunglasses':'optical'}`}));
 const WORKS={
   acetate:[{no:'Vesper',t:'Acetate optical frame, fluted silver inlays',type:'optical',img:'img/vesper-front.jpg?v=1',href:'#vesper'},...alt('Acetate').slice(1).map(w=>({...w,img:'img/acetate-dita-front.jpg'}))],
-  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:[{no:'JZ61202',t:'Mixed material optical frame, semi-transparent nylon front',type:'optical',img:'img/jz61202-front.jpg?v=2',href:'#jz61202'},...alt('Mixed material').slice(1).map(w=>({...w,img:'img/mixed-front.jpg?v=2'}))],
+  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:[{no:'JZ61202',t:'Mixed material optical frame, semi-transparent nylon front',type:'optical',img:'img/jz61202-front.jpg?v=2',href:'#jz61202'},{no:'KF26-065',t:'Mixed material rimless wrap sunglasses, matte black TR90',type:'sun',img:'img/kf26-065-front.jpg?v=1',href:'#kf26-065'},...alt('Mixed material').slice(2).map(w=>({...w,img:'img/mixed-front.jpg?v=2'}))],
   accessory:['Hinge component','Spring hinge','Temple core','Temple tip','Nose pad','Screw kit','Brow bar plate','Case','Cleaning cloth'].map(t=>({type:'comp',t,img:'img/accessory-case-front.jpg'}))};
 const MODELS=[['m5006','M5006'],['m3171','M3171']];
 const OPTS={ // fixed SKU colourways. M3171: enamel colour / metal finish. M5006: frame finish / lens tint
@@ -767,7 +790,7 @@ const setCtx=t=>{ctx.hidden=!t;ctxT.textContent=t||'';ctxV.value=t||''};
 document.getElementById('b-ctx-x').addEventListener('click',()=>{setCtx('');document.getElementById('b-name').focus()});
 // an enquiry from a product page names the model and colour, and picks its material in the drop-down
 window.__prefillB=re=>{setCtx(re);const sel=document.getElementById('b-re');
-  const mat=/M3171|M5006/.test(re)?'your titanium frames':/Vesper/.test(re)?'your acetate frames':/JZ61202/.test(re)?'your mixed material frames':null;
+  const mat=/M3171|M5006/.test(re)?'your titanium frames':/Vesper/.test(re)?'your acetate frames':/JZ61202|KF26-065/.test(re)?'your mixed material frames':null;
   if(mat)sel.value=mat;fit(sel)};
 fb.addEventListener('submit',e=>{
   e.preventDefault();const d=Object.fromEntries(new FormData(fb));const err=document.getElementById('b-err');
@@ -873,7 +896,8 @@ addEventListener('resize',collect);arm();
 const VIEWERS=[
   {src:'./3d/eyewear-viewer.js?v=20261229a',when:v=>v==='home'||v.startsWith('object-'),root:()=>document.body,ready:()=>document.body.classList.contains('has3d')},
   {src:'./3d/vesper-viewer.js?v=2',when:v=>v==='vesper',root:()=>document.querySelector('[data-view=vesper] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
-  {src:'./3d/jz61202-viewer.js?v=5',when:v=>v==='jz61202',root:()=>document.querySelector('[data-view=jz61202] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
+  {src:'./3d/jz61202-viewer.js?v=5',when:v=>v==='jz61202',root:()=>document.querySelector('[data-view=jz61202] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
+  {src:'./3d/kf26-065-viewer.js?v=1',when:v=>v==='kf26-065',root:()=>document.querySelector('[data-view=kf26-065] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
 const STALL_MS=20000;
 const giveUp=(v)=>{const r=v.root();if(!r||v.ready(r))return;
   if(r===document.body){r.classList.add('no3d');return}
