@@ -38,12 +38,15 @@ const mats={
 mats.lens.onBeforeCompile=s=>{s.uniforms.mirrorOn=MIRROR.on;s.uniforms.ramp=MIRROR.ramp;
   s.fragmentShader='uniform float mirrorOn;uniform vec3 ramp[4];\n'+s.fragmentShader.replace('#include <opaque_fragment>',`float nv=saturate(abs(dot(normalize(vViewPosition),normal))),edge=pow(1.-nv,3.);
 diffuseColor.a=clamp(mix(diffuseColor.a,1.,edge*.8),0.,1.);
-if(mirrorOn>.5){ // coating on the outside face only: the inside and the cut edge stay gray
+if(mirrorOn>.5){ // coating on the outside face only: the cut edge stays gray
   vec3 wn=inverseTransformDirection(normal,viewMatrix),wp=cameraPosition-inverseTransformDirection(vViewPosition,viewMatrix)*length(vViewPosition);
   float outer=smoothstep(.45,.6,dot(wn,vec3(sign(wp.x)*.457,0.,.889)));
   float t=acos(nv)/1.5708;vec3 c=mix(ramp[0],ramp[1],smoothstep(.08,.27,t));c=mix(c,ramp[2],smoothstep(.24,.42,t));c=mix(c,ramp[3],smoothstep(.42,.7,t));
   float l=dot(outgoingLight-totalEmissiveRadiance,vec3(.2126,.7152,.0722));
   outgoingLight=mix(outgoingLight,c*(.66+1.9*l)+vec3(l*.16)+totalEmissiveRadiance,outer);diffuseColor.a=mix(diffuseColor.a,.95,outer);
+  // anti-reflective coating on the inside face: glare toward the wearer is cut, and what is left is a faint tint of the same colors
+  float inner=smoothstep(.45,.6,-dot(wn,vec3(sign(wp.x)*.457,0.,.889)));
+  outgoingLight=mix(outgoingLight,outgoingLight*.3/(1.+7.*l)+mix(c,ramp[0],.4)*(.09+.6*l/(1.+2.2*l))+totalEmissiveRadiance,inner);
 }
 #include <opaque_fragment>`)}; // darker where you look along the lens
 mats.lens.customProgramCacheKey=()=>'sunlens-mirror';

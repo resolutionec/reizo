@@ -897,7 +897,7 @@ const VIEWERS=[
   {src:'./3d/eyewear-viewer.js?v=20261230a',when:v=>v==='home'||v.startsWith('object-'),root:()=>document.body,ready:()=>document.body.classList.contains('has3d')},
   {src:'./3d/vesper-viewer.js?v=3',when:v=>v==='vesper',root:()=>document.querySelector('[data-view=vesper] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
   {src:'./3d/jz61202-viewer.js?v=6',when:v=>v==='jz61202',root:()=>document.querySelector('[data-view=jz61202] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
-  {src:'./3d/kf26-065-viewer.js?v=2',when:v=>v==='kf26-065',root:()=>document.querySelector('[data-view=kf26-065] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
+  {src:'./3d/kf26-065-viewer.js?v=3',when:v=>v==='kf26-065',root:()=>document.querySelector('[data-view=kf26-065] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
 const STALL_MS=20000;
 const giveUp=(v)=>{const r=v.root();if(!r||v.ready(r))return;
   if(r===document.body){r.classList.add('no3d');return}
