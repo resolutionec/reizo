@@ -72,7 +72,7 @@ float grain(){vec2 p=${axis==='y'?'vec2(vMM.x*16.,vMM.y*.5)':'vec2(vMM.y*11.,vMM
 }
 const mats={front:acetateMat(THREE.FrontSide),back:acetateMat(THREE.BackSide),silver:brushed('y',0xaeb0b4),core:brushed('z',0xa2a4a8),
   hinge:new THREE.MeshStandardMaterial({color:0x85878c,metalness:1,roughness:.26,envMapIntensity:.95,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
-  lens:new THREE.MeshPhysicalMaterial({color:0xf3f7f6,roughness:.02,transparent:true,opacity:.1,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide})};
+  lens:new THREE.MeshPhysicalMaterial({color:0xf3f7f6,roughness:.29,transparent:true,opacity:.1,clearcoat:.8,clearcoatRoughness:.27,envMapIntensity:.85,depthWrite:false,side:THREE.DoubleSide})};
 mats.front.customProgramCacheKey=mats.back.customProgramCacheKey=()=>'acetate';mats.back.depthWrite=false;
 
 function lightbox(){ // product-photo light tent: pale all round, soft boxes above, left, right and behind, dark strips so metal has something to reflect
@@ -156,7 +156,7 @@ async function start(){
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:false});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
     scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(lightbox(),.025).texture;
-    const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(220,320,300);const rim=new THREE.DirectionalLight(0xfff1dc,.6);rim.position.set(-260,120,-200);
+    const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(220,320,300);const rim=new THREE.DirectionalLight(0xffffff,.4);rim.position.set(-260,120,-200);
     scene.add(key,rim,new THREE.HemisphereLight(0xffffff,0x8a8070,.2));
     camera=new THREE.PerspectiveCamera(FOV,1,8,1200);
     hit=document.createElement('div');hit.className='hit3d';hit.setAttribute('data-lenis-prevent-wheel','');stage.prepend(renderer.domElement);stage.insertBefore(hit,renderer.domElement.nextSibling);

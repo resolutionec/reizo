@@ -41,7 +41,7 @@ if(diffuseColor.a<.995){diffuseColor.a=clamp(mix(diffuseColor.a,1.,edge*.7),0.,1
 const paintMat=()=>new THREE.MeshPhysicalMaterial({roughness:.27,clearcoat:.35,clearcoatRoughness:.2,envMapIntensity:.75});
 const mats={front:acetateMat(THREE.FrontSide),back:acetateMat(THREE.BackSide),metal:paintMat(),
   pad:new THREE.MeshPhysicalMaterial({color:0xeef1f0,roughness:.14,transparent:true,opacity:.21,clearcoat:1,clearcoatRoughness:.1,side:THREE.DoubleSide,depthWrite:false}),
-  lens:new THREE.MeshPhysicalMaterial({color:0xf3f7f6,roughness:.02,transparent:true,opacity:.1,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide})};
+  lens:new THREE.MeshPhysicalMaterial({color:0xf3f7f6,roughness:.29,transparent:true,opacity:.1,clearcoat:.8,clearcoatRoughness:.27,envMapIntensity:.85,depthWrite:false,side:THREE.DoubleSide})};
 mats.front.customProgramCacheKey=mats.back.customProgramCacheKey=()=>'nylon';mats.back.depthWrite=false;
 
 function lightbox(){ // product-photo light tent: pale all round, soft boxes above, left, right and behind, dark strips so metal has something to reflect
@@ -129,7 +129,7 @@ async function start(){
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:false});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
     scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(lightbox(),.025).texture;
-    const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(220,320,300);const rim=new THREE.DirectionalLight(0xfff1dc,.6);rim.position.set(-260,120,-200);
+    const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(220,320,300);const rim=new THREE.DirectionalLight(0xffffff,.4);rim.position.set(-260,120,-200);
     scene.add(key,rim,new THREE.HemisphereLight(0xffffff,0x8a8070,.2));
     camera=new THREE.PerspectiveCamera(FOV,1,8,1200);
     hit=document.createElement('div');hit.className='hit3d';hit.setAttribute('data-lenis-prevent-wheel','');stage.prepend(renderer.domElement);stage.insertBefore(hit,renderer.domElement.nextSibling);

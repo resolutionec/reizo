@@ -2,7 +2,6 @@
 // Imported on demand by the 3D loader at the bottom of index.html (uses its import map). Expects window.PV (set in index.html) and .mount3d elements.
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -15,10 +14,17 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(220,320,300);scene.add(key);
-const rim=new THREE.DirectionalLight(0xfff1dc,.6);rim.position.set(-260,120,-200);scene.add(rim);
-scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,.35));
+function lightbox(){ // product-photo light tent: pale all round, soft boxes above, left, right and behind, dark strips so metal has something to reflect
+  const s=new THREE.Scene(),b=(c,w,h,p)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c,c,c),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);s.add(m)};
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({color:new THREE.Color(.5,.5,.5),side:THREE.BackSide})));
+  b(5.2,13,9,[0,11,2]);b(3.4,5,11,[-11,3,8]);b(2.8,4,11,[12,3,6]);b(2.6,12,6,[0,5,-13]);b(1.5,7,5,[1,2,14]);b(.3,30,30,[0,-11,0]);
+  b(.05,1.6,12,[-7,2,11]);b(.05,1.6,12,[8,2,-9]);b(.05,1.4,12,[7,2,12]);b(.05,1.4,12,[-12,2,-4]);
+  return s;
+}
+scene.environment=pmrem.fromScene(lightbox(),.025).texture; // the same studio light as every other model
+const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(220,320,300);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,.4);rim.position.set(-260,120,-200);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,.2));
 
 const camera=new THREE.PerspectiveCamera(26,1,8,1200);
 const hit=document.createElement('div');hit.className='hit3d';hit.setAttribute('data-lenis-prevent-wheel','');
@@ -65,7 +71,7 @@ const WAYS={
   navy:{enamel:0x1c2944,metal:0xa29f99,rough:.4}};
 const PO=f=>({polygonOffset:true,polygonOffsetFactor:f,polygonOffsetUnits:f});
 const M={metal:{},brushed:{},gun:{},gunlip:{},enamel:{},camo:{},band:{},ep:{},br:{},crest:{},ink:{},
-  lens:new THREE.MeshPhysicalMaterial({color:0xf4f6f8,roughness:.02,metalness:0,transparent:true,opacity:.16,clearcoat:1,envMapIntensity:1.6,depthWrite:false,side:THREE.DoubleSide}),
+  lens:new THREE.MeshPhysicalMaterial({color:0xf4f6f8,roughness:.29,metalness:0,transparent:true,opacity:.16,clearcoat:.8,clearcoatRoughness:.27,envMapIntensity:.85,depthWrite:false,side:THREE.DoubleSide}),
   dark:new THREE.MeshStandardMaterial({color:0x151515,metalness:.6,roughness:.5,...PO(-3)})};
 for(const [k,w] of Object.entries(WAYS)){
   M.metal[k]=new THREE.MeshStandardMaterial({color:w.metal,metalness:1,roughness:w.rough*.7,envMapIntensity:1.8,...PO(-1)});
@@ -316,7 +322,9 @@ for(const [k,f] of Object.entries(FIN5)){
   (M5.leaf||(M5.leaf={}))[k]=new THREE.MeshStandardMaterial({color:f.c,map:LEAF.map,bumpMap:LEAF.bump,bumpScale:.9,metalness:.82,roughness:f.r+.04,envMapIntensity:1.7,...PO(-2)});
   M5.br[k]=new THREE.MeshStandardMaterial({color:f.c,map:brMap5,bumpMap:brBump5,bumpScale:.25,metalness:.82,roughness:f.r,envMapIntensity:1.8,...PO(-6)});
 }
-for(const [k,w] of Object.entries(WAYS5))M5.lens[k]=new THREE.MeshPhysicalMaterial({color:0xffffff,map:tintTex(w.lens),transparent:true,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.4,depthWrite:false,side:THREE.DoubleSide});
+for(const [k,w] of Object.entries(WAYS5))M5.lens[k]=new THREE.MeshPhysicalMaterial({color:0xffffff,map:tintTex(w.lens),transparent:true,roughness:.29,metalness:0,clearcoat:.8,clearcoatRoughness:.27,envMapIntensity:1.3,depthWrite:false,side:THREE.DoubleSide});
+// metals and enamel were balanced for a darker room: hold their reflections back so the studio light keeps their colour and depth
+const STUDIO=.46,hold=o=>{for(const [k,m] of Object.entries(o)){if(k==='lens')continue;if(m?.isMaterial)m.envMapIntensity*=STUDIO;else if(m&&typeof m==='object'&&Object.getPrototypeOf(m)===Object.prototype)hold(m)}};hold(M);hold(M5);for(const m of Object.values(M5.metal))m.envMapIntensity*=.62; // plain polished parts: no engraving to darken them
 
 const LZ=0; // lens front face
 const lensG5=(()=>{ // smooth rimless lens: concentric rings from the exact traced outline in to the centre, front and back, plus edge wall
