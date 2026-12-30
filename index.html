@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reizo · Full Service Eyewear Brand Development</title>
+<meta name="description" content="Reizo designs and manufactures acetate, titanium and mixed material eyewear with brands, from its workshops in Japan and China. OEM/ODM, from first sketch to delivery.">
+<link rel="canonical" href="https://resolutionec.github.io/reizo/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reizo">
+<meta property="og:title" content="Reizo · Full Service Eyewear Brand Development">
+<meta property="og:description" content="Acetate, titanium and mixed material eyewear, designed and manufactured with our team in Japan and China.">
+<meta property="og:url" content="https://resolutionec.github.io/reizo/">
+<meta property="og:image" content="https://resolutionec.github.io/reizo/img/og-reizo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Reizo logo above Model M5006, rimless titanium sunglasses with violet gradient lenses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reizo · Full Service Eyewear Brand Development">
+<meta name="twitter:description" content="Acetate, titanium and mixed material eyewear, designed and manufactured with our team in Japan and China.">
+<meta name="twitter:image" content="https://resolutionec.github.io/reizo/img/og-reizo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Reizo","url":"https://resolutionec.github.io/reizo/","logo":"https://resolutionec.github.io/reizo/img/apple-touch-icon.png","description":"OEM/ODM eyewear design and manufacturing in acetate, titanium and mixed materials."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, curatorial: a factory catalogue hung as an exhibition
+   IDEA   a gallery wall: one object per wall, museum wall labels, rooms not categories
+   PICTURE the M5006 (default) and M3171 as live 3D objects in the first screen, colourways switchable
+   COLOUR white gallery wall, graphite ink, one brass accent for "selected"
+   TYPE   League Spartan for titles, Courier Prime for every label and line of text
+   LAYOUT nav · object · label · rooms; generous gutters, hairline rules, footer on every room */
+:root{color-scheme:light;
+  --bg:#ffffff;--wall:#f7f7f7;
+  --ink:#1c1b19;--mute:#6b665d;
+  --line:#2a2925;--hair:#d9d3c6;
+  --brass:#9a7646;--mount:#ffffff}
+:root,:root[data-theme],html{color-scheme:light!important} /* always light mode */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier Prime",ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:not(.btn):not(.cb-btn):hover{color:#5a4796} /* every text link, same purple as the next-page link; buttons keep their own hover */
+h1,h2,h3,.brand{font-family:"League Spartan",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3,h2.h3{font-size:22px;line-height:1.15} /* h2.h3: a second-level heading styled like h3, keeps heading order */
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 max(4vw,16px)}
+.small{font-size:13px;color:var(--mute)}
+.caps{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.rule{border:0;border-top:1.5px solid var(--line);margin:0}
+/* nav */
+.nav{display:flex;flex-direction:column;align-items:center;gap:26px;padding:46px 0 16px} /* logo centred, menu centred underneath */
+.nav nav{display:flex;flex-direction:column;align-items:center;width:100%}
+.brand{font-size:20px;letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand .logo{height:30px;width:auto;display:block}
+@media(max-width:600px){.brand .logo{height:24px}}
+.nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(28px,3.6vw,56px);list-style:none;margin:0;padding:0}
+.nav ul a{display:inline-block;padding:8px 0;text-decoration:none;font-size:13px;letter-spacing:.08em}
+.more-li,.more-menu{display:none!important}
+.more{background:none;border:0;padding:8px 0;min-height:44px;font-size:13px;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+.more.cur{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.nav ul a[aria-current=page]{text-decoration:underline;text-decoration-thickness:1.5px}
+.nav ul a,.more{transition:color .2s}.nav ul a:hover,.nav ul a:focus-visible,.more:hover,.more:focus-visible{color:#5a4796} /* same purple as the next-page link */
+.view{display:none;animation:in .5s ease both}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 3D stage */
+.stage{position:relative;height:clamp(380px,64vh,660px);margin-top:24px}
+.mount3d{position:absolute;inset:0}
+.mount3d canvas{position:absolute;left:-25%;top:-35%;width:150%!important;height:170%!important;pointer-events:none;outline:none}
+.hit3d{position:absolute;inset:0;cursor:grab;z-index:1;touch-action:none}.hit3d:active{cursor:grabbing}
+.nav,.crumb,.callout,.hero .label,[data-cfg],.spec,.intro,.rule,.room-head,.views,.pager,.hint{position:relative;z-index:2}
+.mount3d canvas:active{cursor:grabbing}
+.fallback{position:absolute;inset:0;margin:auto;max-width:80%;max-height:80%;object-fit:contain;mix-blend-mode:multiply}
+.has3d .fallback{display:none}
+.shadow{position:absolute;left:50%;bottom:8%;width:min(460px,70%);height:34px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(40,35,25,.18),rgba(40,35,25,0) 70%);pointer-events:none}
+.hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);margin:0;font-size:13px;color:var(--mute);white-space:nowrap;pointer-events:none}
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--mute)}
+.has3d .loading,.no3d .loading{display:none}
+.label{font-size:14px;line-height:1.65;border-left:1.5px solid var(--line);padding-left:14px}
+.label b{font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(56px,6vw,120px);align-items:end;width:100vw;margin-left:calc(50% - 50vw);padding:0 clamp(16px,11vw,240px) 0 max(3vw,16px);box-sizing:border-box}
+.home-stage .mount3d canvas{-webkit-mask-image:linear-gradient(to right,#000 77%,transparent 83.3%),linear-gradient(to bottom,#000 71%,transparent 79.4%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 77%,transparent 83.3%),linear-gradient(to bottom,#000 71%,transparent 79.4%);mask-composite:intersect} /* the model fades out at the stage edge instead of running under the wall label */
+.home-stage .hint{bottom:-30px}
+.hero+[data-cfg]{margin-top:clamp(56px,9vh,96px)} /* breathing room above the colour selection on the homepage */
+.hero .label{margin:0 0 clamp(90px,14vh,150px);font-size:13.5px}
+.hero .label .ln{display:block;white-space:nowrap}
+.hero .label a{display:inline-block;margin-top:6px}
+/* configurator */
+.cfg{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 72px;padding:44px 0 10px}
+.cfg-row{display:flex;align-items:center;gap:14px}
+.mdl{display:flex;gap:6px}.mbtn{font:inherit;font-size:13px;letter-spacing:.06em;background:none;border:1px solid var(--hair);padding:5px 12px;cursor:pointer;color:var(--mute)}.mbtn[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.cfg-k{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.cfg-v{font-size:13px;color:var(--mute);min-width:var(--cfg-name,96px);white-space:nowrap} /* room for the longest colour name, so the row never shifts */
+.sw{display:flex;gap:6px;min-width:calc(var(--cfg-sw,5) * 30px + (var(--cfg-sw,5) - 1) * 6px)} /* room for the largest swatch set */
+.swatch{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.swatch i{display:block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .2s}
+.swatch[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
+.swatch:hover i{transform:scale(1.15)}
+.cfg-note{text-align:center;margin:10px 0 0;padding-bottom:28px;font-size:11px;letter-spacing:.02em}
+.havana{background:radial-gradient(circle at 30% 30%,#b8742c 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#8a4a18 0 22%,transparent 23%),radial-gradient(circle at 40% 75%,#1a0b04 0 16%,transparent 17%),#3b1d0a}
+/* home */
+.intro{text-align:center;padding:56px 0 72px}
+.odm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center;padding:0 0 88px}
+.odm{overflow-x:clip}
+[data-slide]{will-change:transform,opacity}
+.odm .plx{overflow:hidden;aspect-ratio:1/1;border:1px solid var(--hair);background:#fff}
+.odm .plx img{display:block;width:100%;height:100%;object-fit:cover}
+.odm .plx.cert{aspect-ratio:969/683}.odm .plx.cert img{object-fit:contain;background:#fff}
+/* ease-in reveal */
+.reveal{opacity:0;transform:translate3d(0,70px,0);transition:opacity 1.2s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform 1.5s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+[data-plx]{will-change:transform}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel]{overscroll-behavior:contain}
+.odm h2{margin:0 0 22px}h2.h3{margin:0}
+.odm p{margin:0;text-align:justify;hyphens:auto;line-height:1.85;max-width:62ch}
+.intro p{margin:8px 0 0}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:30px 0 46px}
+.room-card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.room-card .pic{aspect-ratio:4/3;background:var(--wall);border:1px solid var(--hair);display:grid;place-items:center;overflow:hidden;transition:border-color .25s}
+.room-card:hover .pic{border-color:var(--line)}
+.room-card .pic img{width:100%;height:100%;object-fit:contain;padding:6%;box-sizing:border-box;mix-blend-mode:multiply;background:var(--mount)} /* whole frame front visible */
+.room-card span{font-size:14px}
+/* rooms */
+.room-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;padding:26px 0 8px}
+.room-head h1{margin:4px 0 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:flex-end}
+.tabs a,.tabs button{background:none;border:0;padding:10px 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:var(--mute)}
+.tabs [aria-current=page],.tabs [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px;padding:36px 0 96px}
+.work{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.work .pic{aspect-ratio:16/9;background:var(--mount);display:grid;place-items:center;overflow:hidden}
+.work .pic img{width:100%;height:100%;object-fit:contain;transition:transform .6s}
+a.work:hover .pic img{transform:scale(1.04)}
+.work .label{font-size:14px}
+.center{text-align:center}
+/* one button style site-wide: purple outline pill, purple fill on hover */
+.btn,.cb-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:46px;padding:11px 22px 9px;border:2px solid #5a4796;border-radius:99px;background:transparent;color:#5a4796;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.btn:hover,.btn:focus-visible,.cb-btn:hover,.cb-btn:focus-visible{background:#5a4796;color:#fff;outline:none}
+.btn .arr,.cb-btn .arr{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.45em;font-weight:700;line-height:0;margin-left:.45em;margin-right:-.2em;position:relative;top:-.04em}
+/* object */
+.crumb{font-size:13px;padding:6px 0 0;letter-spacing:.04em}
+.study{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;grid-template-rows:1fr 1fr;gap:0 18px;height:clamp(420px,64vh,600px)}
+.study .stage{grid-column:1/4;grid-row:1/3;height:auto}
+.study .callout{position:relative;z-index:2}
+.callout{background:none;border:0;padding:10px 0;text-align:left;font-size:14px;line-height:1.55;cursor:pointer;align-self:start;transition:color .2s}
+.callout.r{text-align:right}.callout.b{align-self:end;margin-bottom:56px}
+.callout b{display:block;letter-spacing:.06em}
+.callout:hover,.callout[aria-pressed=true]{color:var(--brass)}
+.c1{grid-column:1;grid-row:1}.c2{grid-column:3;grid-row:1}.c3{grid-column:3;grid-row:2}.c4{grid-column:1;grid-row:2}
+/* product spec sheet */
+.spec{text-align:center;padding:56px 0 40px;border-top:1.5px solid var(--line);margin-top:28px}
+.spec h1{font-size:clamp(28px,3.4vw,38px);margin:8px auto 0;max-width:720px}
+.spec-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:start;max-width:1100px;margin:52px auto 0;text-align:center}
+.spec-h{font-size:11px;letter-spacing:.12em;color:var(--mute);margin-bottom:22px}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin:0}
+.spec-grid div:last-child:nth-child(odd){grid-column:1/-1}
+.spec-grid div{display:flex;flex-direction:column;gap:6px;align-items:center}
+.spec-grid dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.spec-grid dd{margin:0;font:600 clamp(28px,4vw,40px)/1 "League Spartan",sans-serif;letter-spacing:-.01em}
+.spec-grid dd.tbc{color:var(--mute);font-weight:500}
+.spec-note{margin:22px 0 0}
+.spec-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.spec-list li{font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:9px 12px}
+.spec-list li+li{border-top:1px dotted var(--hair)}
+.spec-statement{font:500 clamp(21px,2.6vw,28px)/1.22 "League Spartan",sans-serif;max-width:620px;margin:48px auto 36px;text-wrap:balance}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:18px 0 10px}
+.views figure{margin:0}
+.views img{display:block;width:100%;background:var(--mount)}
+.views figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+.pager{display:flex;justify-content:space-between;padding:18px 0 34px;font-size:13px}
+/* atelier, process, journal, visit */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:40px 0}
+.ph{background:repeating-linear-gradient(45deg,var(--wall) 0 6px,var(--bg) 6px 12px);border:1px solid var(--hair);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);padding:12px}
+.facts{margin:20px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:30px 0 46px}
+.three h3,.three h2.h3{margin:12px 0 4px}
+.film{aspect-ratio:16/7;margin:26px 0}
+.acc details{border-top:1.5px solid var(--line)}
+.acc details:last-child{border-bottom:1.5px solid var(--line)}
+.acc summary{display:grid;grid-template-columns:60px minmax(0,1fr) 40px;gap:16px;align-items:center;padding:18px 0;cursor:pointer;list-style:none;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";text-align:right;font-size:20px}
+.acc details[open] summary::after{content:"–"}
+.acc .body{display:grid;grid-template-columns:60px minmax(0,1fr) 220px;gap:16px;padding:0 0 22px}
+.acc .body p{grid-column:2;margin:0;max-width:62ch}
+.acc .body .ph{grid-column:3;height:130px}
+.faq .body p{grid-column:2/4;max-width:68ch}
+.entry{display:grid;grid-template-columns:140px minmax(0,1fr) 160px;gap:30px;border-top:1.5px solid var(--line);padding:22px 0;align-items:start}
+.entry:last-child{border-bottom:1.5px solid var(--line)}
+.entry p{margin:8px 0 0;max-width:60ch}
+.entry .ph{height:96px}
+.ph.ph-img{background:#fff;padding:0;overflow:hidden}
+.ph.cert-ph{width:100%;height:100%;border:0} /* placeholder until the certificates image is ready; same proportions */.ph.ph-img img{width:100%;height:100%;object-fit:contain;display:block}
+.entry[hidden]{display:none}
+form{display:flex;flex-direction:column;gap:6px}
+
+
+
+/* contact: fill-in-the-blanks enquiry */
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cb{--or:#ddd3ef;--pu:#5a4796;--pu-soft:#f3effa;background:var(--or);color:#1c1b19;margin:28px calc(50% - 50vw) clamp(56px,7vw,90px);padding:clamp(40px,7vw,96px) max(4vw,16px) clamp(56px,8vw,110px)}
+.cb-in{max-width:1600px;margin:0 auto}
+.cb h1{font-size:clamp(48px,9vw,128px);letter-spacing:-.035em;line-height:.95;margin:0 0 clamp(36px,6vw,72px)}
+.cb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(28px,5vw,80px)}
+.cb-side{font-size:13px;line-height:1.7}
+.cb-side a{text-decoration-color:var(--pu);text-decoration-thickness:1.5px}
+.cb-side a:hover{color:var(--pu)}
+.cb-sent{font-family:"League Spartan",system-ui,sans-serif;font-weight:500;font-size:clamp(22px,3vw,40px);line-height:1.6;letter-spacing:-.01em;margin:0;text-wrap:pretty}
+.cb-sent input,.cb-sent select{font:inherit;color:#1c1b19;background:transparent;border:0;border-bottom:2px solid rgba(28,27,25,.55);border-radius:0;padding:0 2px;margin:0 2px;max-width:100%;vertical-align:baseline;line-height:1.15;caret-color:var(--pu);transition:border-color .2s,background-color .2s}
+.cb-sent input::placeholder{color:rgba(28,27,25,.68)}
+.cb-sent select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:.9em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231c1b19' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 2px center/.42em auto}
+.cb-sent input:hover,.cb-sent select:hover{border-bottom-color:var(--pu)}
+.cb-sent input:focus,.cb-sent select:focus{outline:none;border-bottom-color:var(--pu);background-color:rgba(255,255,255,.4)}
+.cb-sent input:focus-visible,.cb-sent select:focus-visible,.cb-note:focus-visible{outline:2px solid #5a4796;outline-offset:3px;border-radius:2px}
+.cb-sent .bad{border-bottom-color:#7a1f1f}
+.cb ::selection{background:var(--pu-soft)}
+.cb-ctx{font-size:14px;margin:0 0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cb-ctx[hidden]{display:none}.cb-ctx b{font-weight:700}.cb-ctx button{border:0;background:transparent;font:inherit;font-size:18px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:50%;color:#1c1b19}.cb-ctx button:hover,.cb-ctx button:focus-visible{background:rgba(255,255,255,.55);color:#5a4796;outline:2px solid #5a4796;outline-offset:0}
+.cb-note{display:block;width:100%;margin-top:clamp(22px,3vw,36px);font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid rgba(28,27,25,.45);padding:8px 0;min-height:44px;resize:vertical;caret-color:var(--pu)}
+.cb-note::placeholder{color:rgba(28,27,25,.68)}
+.cb-note:focus{border-bottom-color:var(--pu)}.cb-note:focus:not(:focus-visible){outline:none}
+.cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
+.cb-chk{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;min-height:44px}
+.cb-chk input{width:18px;height:18px;accent-color:var(--pu);margin:0}
+.cb-err{font-size:13px;margin:12px 0 0;min-height:1em;color:#5a1414}
+.cb-done{margin-top:26px;background:#fff;border-radius:14px;padding:18px 20px;font-size:14px;box-shadow:inset 4px 0 0 var(--pu)}
+.cb-done[hidden]{display:none}
+.cb-done .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.cb-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:56px 0 90px;font-size:14px}
+@media(max-width:760px){.cb-grid{grid-template-columns:1fr}.cb-spacer{display:none}.cb-err:empty{display:none}.cb-side{order:2}.cb-sent{line-height:1.75}}
+
+
+/* page end: next page link + glass back-to-top button (every page) */
+.pagenav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:18px clamp(20px,3vw,44px);padding:clamp(48px,6vw,80px) 0 22px}
+.nextpage{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,18px);text-decoration:none;color:var(--ink);padding:8px 0;min-height:44px}
+.nextpage .np-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nextpage .np-t{font-family:"League Spartan",system-ui,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.01em;line-height:1;padding-top:.12em;background:linear-gradient(currentColor,currentColor) left 100%/0 2px no-repeat;transition:background-size .35s ease,color .2s}
+.nextpage .np-a{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);line-height:1;transition:transform .3s ease,color .2s}
+.nextpage:hover .np-t,.nextpage:focus-visible .np-t{color:#5a4796;background-size:100% 2px}
+.nextpage:hover .np-a,.nextpage:focus-visible .np-a{color:#5a4796;transform:translateX(6px)}
+.nextpage:focus-visible{outline:none}
+.nextpage[hidden]{display:none}
+.totop{position:fixed;right:max(16px,2.6vw);bottom:max(18px,3vh);z-index:60;opacity:0;visibility:hidden;translate:0 14px;pointer-events:none;width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:20px;cursor:pointer;color:#1c1b19;
+  background:linear-gradient(150deg,rgba(248,248,247,.86),rgba(222,222,220,.62));
+  -webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 30px rgba(28,27,25,.13),0 2px 6px rgba(28,27,25,.07),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,27,25,.08),inset 0 0 0 1px rgba(28,27,25,.08);
+  transition:background .3s ease,box-shadow .3s ease,color .2s,transform .2s ease,opacity .35s ease,translate .35s ease,visibility 0s linear .35s}
+.totop.show{opacity:1;visibility:visible;translate:0 0;pointer-events:auto;transition:background .3s ease,box-shadow .3s ease,color .2s,transform .2s ease,opacity .35s ease,translate .35s ease,visibility 0s}
+.totop svg{width:24px;height:24px;display:block}
+.totop:hover,.totop:focus-visible{outline:none;color:#5a4796;transform:translateY(-2px);
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(235,235,233,.10));
+  box-shadow:0 14px 36px rgba(28,27,25,.17),0 2px 6px rgba(28,27,25,.07),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(28,27,25,.10),inset 0 0 0 1px rgba(28,27,25,.16)}
+.totop:active{transform:translateY(0)}
+@media(max-width:600px){.totop{width:52px;height:52px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.totop{translate:none}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 0 28px;border-top:1.5px solid var(--line);font-size:13px;letter-spacing:.06em}
+@media(max-width:900px){
+  .odm{grid-template-columns:1fr;gap:28px;padding-bottom:64px}
+  .odm.rev .plx-wrap{order:-1}
+  .spec-cols{grid-template-columns:1fr;gap:44px}
+  .study{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .study .stage{grid-column:1/3;grid-row:1;height:clamp(340px,56vh,480px)}
+  .c1,.c2,.c3,.c4{grid-row:auto;grid-column:auto;align-self:start;margin:0}
+  .callout.r{text-align:left}
+  .study .callout{align-self:start!important;margin:0!important}
+  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .home-stage{height:clamp(320px,52vh,500px)}
+  .hero{grid-template-columns:1fr;gap:0}
+  .hero .label{margin-top:44px!important}
+  .hero .label{margin:14px 0 0}
+  .hero .label .ln{white-space:normal}
+  .nav nav{width:100%}
+  .nav ul{gap:0 clamp(18px,3.6vw,32px)}
+}
+@media(max-width:600px){
+  .acc h3,.acc h2.h3{font-size:18px}
+  .spec-grid{gap:32px 12px}
+  .nav{padding:32px 0 10px;gap:18px}
+  .nav ul{flex-wrap:nowrap;justify-content:space-between;gap:0 12px}
+  .nav ul a,.more{font-size:12px;letter-spacing:.06em;min-height:44px;display:inline-flex;align-items:center}
+  .extra{display:none}
+  .more-li{display:block!important}
+  .more-menu{display:flex!important;flex-direction:column;max-height:0;overflow:hidden;opacity:0;margin-top:4px;border-top:1px solid transparent;transition:max-height .38s ease-in-out,opacity .3s ease-in-out,border-color .3s ease-in-out}
+  .more-menu.open{max-height:200px;opacity:1;border-top-color:var(--hair)}
+  .more-menu li{border-bottom:1px solid var(--hair)}
+  .more-menu{align-self:stretch}
+  .more-menu a{display:flex;min-height:48px;align-items:center;justify-content:center;width:100%}
+  .two{grid-template-columns:1fr;gap:30px}
+  .three,.views{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .entry{grid-template-columns:1fr;gap:6px}.entry .ph{display:none}
+  .acc .body{grid-template-columns:1fr}.acc .body p,.acc .body .ph{grid-column:1}
+  .acc summary{grid-template-columns:40px minmax(0,1fr) 30px}
+  .cfg{justify-content:flex-start;gap:18px;padding-top:32px}
+  .cfg-row{gap:10px;flex-wrap:wrap}.cfg-k{min-width:58px}.cfg-v{min-width:0;font-size:12px;flex-basis:100%;padding-left:68px}
+  .cfg-k{width:56px}
+  .tabs{justify-content:flex-start}
+}
+/* inspect page: free zoom, pan, no auto-rotate */
+.insp{padding:0 0 56px}
+.insp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 28px;padding:22px 0 18px}
+.insp-head p{margin:0}
+.insp-stage{position:relative;height:clamp(400px,68vh,760px);border:1px solid var(--hair);background:#fff;overflow:hidden;scroll-margin-top:16px}
+.insp-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.insp-poster{position:absolute;inset:0;margin:auto;max-width:82%;max-height:82%;object-fit:contain;opacity:.35}
+.no-gl .insp-poster{opacity:1}.is-ready .insp-poster,.is-ready .insp-status{display:none}
+.insp-status{position:absolute;left:16px;right:16px;bottom:58px;margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.insp-scale{position:absolute;left:16px;bottom:14px;z-index:2;font-size:13px;line-height:1.2;color:var(--mute);pointer-events:none;visibility:hidden}
+.insp-scale i{display:block;height:6px;margin-top:4px;border:1.5px solid var(--line);border-top:0}
+.is-ready .insp-scale{visibility:visible}
+.insp-zoom{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:6px}
+.insp-zoom button{width:44px;height:44px;padding:0;border:1px solid var(--hair);background:#fff;font-size:20px;line-height:1;cursor:pointer}
+.insp-zoom button:hover{border-color:var(--ink)}
+.insp-help{margin:10px 0 0}
+.insp-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 26px;align-items:center;padding:26px 0 30px}
+.insp-rows .cfg-k{white-space:nowrap}
+.insp-btns{display:flex;flex-wrap:wrap;gap:8px}
+.insp-btns .mbtn{min-height:44px;padding:5px 15px}
+.insp-ways{display:grid;gap:2px} /* name on its own line under the dots: switching colors never moves anything */
+.insp-way{padding-left:11px;line-height:24px;height:24px;white-space:nowrap}
+.insp-rows>.cfg-k:first-child{align-self:start;line-height:44px}
+.insp-ways .swatch{width:44px;height:44px}.insp-ways .swatch i{width:22px;height:22px}
+.insp-ways .sw{min-width:0;gap:2px}
+.insp-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;margin:0;padding:26px 0 0;border-top:1.5px solid var(--line)}
+.insp-facts dt{font-size:13px;color:var(--mute)}
+.insp-facts dd{margin:4px 0 0;font:600 26px/1.1 "League Spartan",sans-serif}
+@media(max-width:360px){.insp-way{font-size:14px}}
+@media(max-width:900px){.insp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.insp-rows{grid-template-columns:1fr;gap:8px}.insp-rows>*+.cfg-k{margin-top:12px}.insp-rows>.cfg-k:first-child{line-height:inherit}.insp-stage{height:clamp(340px,56vh,520px)}}
+@media(prefers-reduced-motion:reduce){[data-slide]{transform:none!important;opacity:1!important}.reveal{opacity:1;transform:none;transition:none}.view{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Reizo, home"><img class="logo" src="img/reizo-logo-black.svg" alt="Reizo" width="2786" height="853"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#room-acetate" data-nav="collection">COLLECTION</a></li>
+    <li><a href="#atelier" data-nav="atelier">ATELIER</a></li>
+    <li><a href="#process" data-nav="process">PROCESS</a></li>
+    <li class="extra"><a href="#journal" data-nav="journal">JOURNAL</a></li>
+    <li class="extra"><a href="#faq" data-nav="faq">FAQ</a></li>
+    <li class="extra"><a href="#visit" data-nav="visit">CONTACT</a></li>
+    <li class="more-li"><button class="more" type="button" aria-expanded="false" aria-controls="more-menu">MORE +</button></li>
+  </ul>
+  <ul class="more-menu" id="more-menu" inert>
+    <li><a href="#journal" data-nav="journal">JOURNAL</a></li>
+    <li><a href="#faq" data-nav="faq">FAQ</a></li>
+    <li><a href="#visit" data-nav="visit">CONTACT</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<!-- ENTRANCE -->
+<section class="view" data-view="home">
+  <div class="hero"><div class="stage home-stage">
+    <div class="mount3d" data-mode="home"><img class="fallback" id="hero-fallback" src="img/m5006-front.jpg" alt="Model M5006 rimless titanium sunglasses, front view"><span class="loading">Hanging the work…</span></div>
+    <div class="shadow"></div>
+    <p class="hint">Drag to rotate · <span class="hint-zoom">scroll to zoom</span></p>
+  </div>
+    <aside class="label" aria-label="Wall label" id="hero-label">
+      <span class="ln"><b>Brand:</b> Matsuda</span>
+      <span class="ln"><b>Model M5006:</b> Titanium rimless sunglasses</span>
+    </aside>
+  </div>
+  <div data-cfg></div>
+  <div class="intro"><h1>Full Service Eyewear Brand Development</h1><p>Design and Manufacture with our Team</p></div>
+  <hr class="rule">
+  <div class="rooms" id="room-cards"></div>
+  <hr class="rule">
+  <div class="odm" style="padding-top:64px">
+    <div class="plx-wrap" data-slide><div class="plx"><img src="img/odm-design-grid.jpg?v=1" alt="3D design model of an optical frame on a drafting grid" width="1200" height="1200" loading="lazy"></div></div>
+    <div class="reveal" style="--d:.12s"><div data-plx="-10"><h2>Full Service Eyewear Design</h2>
+    <p>Reizo is a professional OEM/ODM eyewear manufacturer. We have an experienced design team that specializes in design and product prototyping. Our commitment is to design every product to meet customer requirements. We also modify designs based on customer drawings or customize it to spec and scale based on client designs. We provide a one-stop service from design to manufacturing.</p></div></div>
+  </div>
+  <div class="odm rev">
+    <div class="reveal" style="--d:.12s"><div data-plx="-10"><h2>Premium Materials Used</h2>
+    <p>We work with premium materials chosen for comfort, durability and finish, including Italian acetate and titanium. Every sheet and component is checked on arrival for color, consistency and quality before it goes into production.</p></div></div>
+    <div class="plx-wrap" data-slide="r"><div class="plx"><img src="img/materials.jpg?v=2" alt="A craftsman holding a sheet of green acetate with gold flecks up to the light, in front of shelves of acetate sheets" width="1200" height="1200" loading="lazy"></div></div>
+  </div>
+  <div class="odm">
+    <div class="plx-wrap" data-slide><div class="plx"><img src="img/quality-control.jpg?v=3" alt="A technician in white gloves inspecting a gold optical frame against its technical drawing, with a digital caliper beside it" width="1200" height="1200" loading="lazy"></div></div>
+    <div class="reveal" style="--d:.12s"><div data-plx="-10"><h2>Quality Control</h2>
+    <p>We have a complete ISO quality control system, from raw material inspection, accessories inspection and testing, production process inspection, finished product appearance inspection and function testing, etc., strictly arrange ISO quality control requirements to ensure that customers receive the most satisfactory products.</p></div></div>
+  </div>
+  <div class="odm rev">
+    <div class="reveal" style="--d:.12s"><div data-plx="-10"><h2>Stress Test Process</h2>
+    <p>We possess a range of eyewear testing machines including: eyeglass frame fatigue testing, hinge cycling, sun-lens, polarized lens, ball drop, metal and titanium salt water corrosion, sweat testing machines, eyeglass torque strength testing machines, etc. All our new products, new structures, and new materials undergo rigorous inspection check to ensure that the final product meets customer requirements.</p></div></div>
+    <div class="plx-wrap" data-slide="r"><div class="plx"><img src="img/qc-stress-test.jpg?v=6" alt="A spectacle frame endurance tester on a lab bench, with a frame clamped in place for a hinge cycle test" width="1200" height="1200" loading="lazy"></div></div>
+  </div>
+  <div class="odm">
+    <div class="plx-wrap" data-slide><div class="plx cert"><div class="ph cert-ph">Certificates to come</div></div></div>
+    <div class="reveal" style="--d:.12s"><div data-plx="-10"><h2>Certificates &amp; Compliance</h2>
+    <p>Our factory has undergone rigorous ISO9001–ISO45001 certification, as well as FDA, ISCC, CE and other certifications. We strictly follow the requirements of these certifications during the production process to ensure the production of high-quality products.</p></div></div>
+  </div>
+</section>
+
+<!-- COLLECTION ROOM (rendered per room) -->
+<section class="view" data-view="room">
+  <div class="room-head">
+    <div><div class="caps" id="room-num">ROOM I</div><h1 id="room-title">Acetate Frames</h1><div class="small" id="room-sub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end">
+      <nav class="tabs" id="room-tabs" aria-label="Rooms"></nav>
+      <div class="tabs" id="room-filter" role="group" aria-label="Filter works"></div>
+    </div>
+  </div>
+  <div class="grid" id="room-grid"></div>
+  <p class="small center" style="margin:0 0 20px">Further works are being hung. Catalogue numbers will follow from each product page.</p>
+  <div class="center" style="padding:12px 0 120px"><a class="btn" href="#visit">Request the full catalogue</a></div>
+</section>
+
+<!-- OBJECT PAGE -->
+<section class="view" data-view="object-m5006">
+  <div class="crumb"><a href="#room-titanium">COLLECTION</a> / <a href="#room-titanium">II TITANIUM</a> / M5006</div>
+  <div class="study">
+    <button class="callout c1" data-part="brow" aria-pressed="false"><b>① BRIDGE</b>engraved titanium, open slots, nose pads</button>
+    <button class="callout r c2" data-part="end" aria-pressed="false"><b>② LENS MOUNT</b>edge clamp, hex bolt through the lens</button>
+    <div class="stage">
+      <div class="mount3d" data-mode="object"><img class="fallback" src="img/m5006-front.jpg" alt="Model M5006 rimless titanium sunglasses, front view"><span class="loading">Hanging the work…</span></div>
+      <div class="shadow"></div>
+      <p class="hint">Drag to rotate · <span class="hint-zoom">scroll to zoom</span></p>
+    </div>
+    <button class="callout r b c3" data-part="temple" aria-pressed="false"><b>③ TEMPLE</b>engraved end-piece, fluted rod, collared tip</button>
+    <button class="callout b c4" data-part="lens" aria-pressed="false"><b>④ LENS</b>rimless sun lens</button>
+  </div>
+  <div data-cfg></div>
+  <section class="spec" aria-label="Model M5006 specifications">
+    <div class="small">Model M5006 · Color · <span data-name="way5">Palladium White / Café Violet Gradient</span></div>
+    <h1>Titanium rimless sunglasses</h1>
+    <div class="spec-cols">
+    <div><div class="caps spec-h">Measurements</div><dl class="spec-grid" id="spec-grid5"></dl>
+    <p class="small spec-note" id="spec-note5">Eye size B is measured from the photographs; confirm it against the maker's spec sheet.</p></div>
+    <div><div class="caps spec-h">Details</div><ul class="spec-list">
+      <li>Rimless titanium construction</li>
+      <li>Engraved titanium bridge with open slots</li>
+      <li>Edge clamps and hex bolts through the lens</li>
+      <li>Engraved end-pieces sweeping back to the hinge</li>
+      <li>Fluted titanium temples with a stepped front sleeve</li>
+      <li>Engraved collars and domed temple tips</li>
+      <li>Adjustable titanium nose pads</li>
+    </ul></div>
+    </div>
+    <p class="spec-statement">Rimless titanium sunglasses in <span data-name="way5">Palladium White / Café Violet Gradient</span>: sun lenses held by engraved, bolted mounts, an open-slotted engraved bridge, and slim fluted temples finished with engraved collars.</p>
+    <a class="btn" href="#visit" id="enquire5">Enquire about M5006</a>
+  </section>
+  <div class="caps" style="padding-top:20px">Sample photographs</div>
+  <div class="views">
+    <figure><img src="img/m5006-front.jpg" alt="M5006 front view" width="1600" height="667" loading="lazy"><figcaption>Front</figcaption></figure>
+    <figure><img src="img/m5006-side.jpg" alt="M5006 temple and hinge, side view" width="1043" height="461" loading="lazy"><figcaption>Temple</figcaption></figure>
+    <figure><img src="img/m5006-detail.jpg" alt="M5006 bridge and lens mount detail" width="1423" height="835" loading="lazy"><figcaption>Detail</figcaption></figure>
+  </div>
+  <div class="pager"><a href="#object-m3171">← M3171</a><a href="#room-titanium">Room II · Titanium →</a></div>
+</section>
+
+<section class="view" data-view="object-m3171">
+  <div class="crumb"><a href="#room-titanium">COLLECTION</a> / <a href="#room-titanium">II TITANIUM</a> / M3171</div>
+  <div class="study">
+    <button class="callout c1" data-part="brow" aria-pressed="false"><b>① BRIDGE</b>engraved titanium arch, nose pads</button>
+    <button class="callout r c2" data-part="end" aria-pressed="false"><b>② END-PIECE</b>beaded titanium, three-barrel hinge</button>
+    <div class="stage">
+      <div class="mount3d" data-mode="object"><img class="fallback" src="img/m3171-hero.jpg" alt="Model M3171 titanium optical frame, three-quarter view"><span class="loading">Hanging the work…</span></div>
+      <div class="shadow"></div>
+      <p class="hint">Drag to rotate · <span class="hint-zoom">scroll to zoom</span></p>
+    </div>
+    <button class="callout r b c3" data-part="temple" aria-pressed="false"><b>③ TEMPLE</b>colored titanium, diamond ornament</button>
+    <button class="callout b c4" data-part="lens" aria-pressed="false"><b>④ RIM</b>enamel ring, engraved side band</button>
+  </div>
+  <div data-cfg></div>
+  <section class="spec" aria-label="Model M3171 specifications">
+    <div class="small">Model M3171 · Color · <span data-name="way">Teal / Antique Gold</span></div>
+    <h1>Titanium round optical frame</h1>
+    <div class="spec-cols">
+    <div><div class="caps spec-h">Measurements</div><dl class="spec-grid" id="spec-grid"></dl>
+    <p class="small spec-note" id="spec-note">Eye size B to be confirmed; frame width is an estimate.</p></div>
+    <div><div class="caps spec-h">Details</div><ul class="spec-list">
+      <li>Titanium rims with an enamel color ring</li>
+      <li>Diamond-engraved, knurled rim side band</li>
+      <li>Hand-engraved stepped titanium bridge</li>
+      <li>Beaded titanium end-pieces, three-barrel hinges</li>
+      <li>Colored titanium temples with diamond ornament</li>
+      <li>Brushed titanium temple ends, open teardrop tips</li>
+      <li>Adjustable titanium nose pads</li>
+    </ul></div>
+    </div>
+    <p class="spec-statement">A round titanium optical frame in <span data-name="way">Teal / Antique Gold</span>: an enamel-ringed rim on an engraved side band, a hand-engraved bridge, and slim colored temples ending in open teardrop tips.</p>
+    <a class="btn" href="#visit" id="enquire">Enquire about M3171</a>
+  </section>
+  <div class="caps" style="padding-top:20px">Sample photographs</div>
+  <div class="views">
+    <figure><img src="img/m3171-hero.jpg" alt="M3171 three-quarter view" width="2000" height="1125" loading="lazy"><figcaption>Three-quarter</figcaption></figure>
+    <figure><img src="img/m3171-side.jpg" alt="M3171 side view" width="2000" height="833" loading="lazy"><figcaption>Side</figcaption></figure>
+    <figure><img src="img/m3171-hinge.jpg" alt="M3171 end-piece and rim detail" width="1200" height="720" loading="lazy"><figcaption>Detail</figcaption></figure>
+  </div>
+  <div class="pager"><a href="#room-titanium">← Room II · Titanium</a><a href="#object-m5006">M5006 →</a></div>
+</section>
+
+<!-- INSPECT: VESPER -->
+<section class="view" data-view="vesper">
+  <div class="crumb"><a href="#room-acetate">COLLECTION</a> / <a href="#room-acetate">I ACETATE</a> / VESPER</div>
+  <div class="insp" data-inspect data-glb="assets/3d/vesper/vesper.glb?v=2" data-bytes="738844">
+    <div class="insp-head"><h1>Vesper</h1><p class="small">Acetate frame, fluted silver inlays, embedded wire core</p></div>
+    <div class="insp-stage" tabindex="0" role="group" aria-label="Vesper 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
+      <img class="insp-poster" src="img/vesper-front.jpg?v=1" alt="Vesper frame in caramel tortoise, front view">
+      <p class="insp-status" role="status">Hanging the work…</p>
+      <div class="insp-scale" aria-hidden="true"><span>10 mm</span><i></i></div>
+      <div class="insp-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <p class="small insp-help">Drag to turn. Scroll or pinch to zoom. Right-drag or use two fingers to move. Double-click a spot to go closer.</p>
+    <div class="insp-rows">
+      <span class="cfg-k" id="insp-c">Color</span><div class="insp-ways" role="group" aria-labelledby="insp-c"><div class="sw"><button class="swatch" type="button" data-way="caramel" title="Caramel Tortoise" aria-label="Color: Caramel Tortoise" aria-pressed="true"><i style="background:radial-gradient(circle at 30% 30%,#7b431c 0 20%,transparent 42%),radial-gradient(circle at 72% 68%,#96571f 0 18%,transparent 40%),#d3a868"></i></button><button class="swatch" type="button" data-way="black" title="Matte Black" aria-label="Color: Matte Black" aria-pressed="false"><i style="background:#1a1a1b"></i></button><button class="swatch" type="button" data-way="green" title="Bottle Green" aria-label="Color: Bottle Green" aria-pressed="false"><i style="background:#0f5a34"></i></button><button class="swatch" type="button" data-way="gunmetal" title="Crystal Gunmetal" aria-label="Color: Crystal Gunmetal" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9b1b8,#6f7880)"></i></button></div><span class="small insp-way">Caramel Tortoise</span></div>
+      <span class="cfg-k" id="insp-d">Details</span><div class="insp-btns" role="group" aria-labelledby="insp-d"><button class="mbtn" type="button" data-go="corner" aria-pressed="false">Corner inlay</button><button class="mbtn" type="button" data-go="bridge" aria-pressed="false">Bridge</button><button class="mbtn" type="button" data-go="core" aria-pressed="false">Wire core</button><button class="mbtn" type="button" data-go="hinge" aria-pressed="false">Hinge</button><button class="mbtn" type="button" data-go="lens" aria-pressed="false">Lens</button></div>
+      <span class="cfg-k" id="insp-v">Views</span><div class="insp-btns" role="group" aria-labelledby="insp-v"><button class="mbtn" type="button" data-go="angle" aria-pressed="false">Three-quarter</button><button class="mbtn" type="button" data-go="front" aria-pressed="false">Front</button><button class="mbtn" type="button" data-go="side" aria-pressed="false">Side</button><button class="mbtn" type="button" data-go="back" aria-pressed="false">Back</button><button class="mbtn" type="button" data-go="top" aria-pressed="false">Top</button></div>
+    </div>
+    <dl class="insp-facts"><div><dt>Eye size</dt><dd>55mm</dd></div><div><dt>Bridge size</dt><dd>16mm</dd></div><div><dt>Temple length</dt><dd>145mm</dd></div><div><dt>Lens opening</dt><dd>53.5 × 39mm</dd></div><div><dt>Front width</dt><dd>141.5mm</dd></div></dl>
+    <p class="small" style="margin:20px 0 0">Shape and sizes come from the factory drawing. Colors and finishes are shown digitally and are confirmed with a physical sample.</p>
+    <a class="btn insp-enq" href="#visit" data-enq="Vesper" style="margin-top:22px">Enquire about Vesper</a>
+  </div>
+</section>
+
+<!-- INSPECT: JZ61202 -->
+<section class="view" data-view="jz61202">
+  <div class="crumb"><a href="#room-metal">COLLECTION</a> / <a href="#room-metal">III MIXED MATERIALS</a> / JZ61202</div>
+  <div class="insp" data-inspect="jz61202" data-glb="assets/3d/jz61202/jz61202.glb?v=2" data-bytes="1736572">
+    <div class="insp-head"><h1>JZ61202</h1><p class="small">Semi-transparent nylon front, painted titanium temples, screwless hinge</p></div>
+    <div class="insp-stage" tabindex="0" role="group" aria-label="JZ61202 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
+      <img class="insp-poster" src="img/jz61202-hero.jpg?v=1" alt="JZ61202 frame in cerulean blue, three-quarter view">
+      <p class="insp-status" role="status">Hanging the work…</p>
+      <div class="insp-scale" aria-hidden="true"><span>10 mm</span><i></i></div>
+      <div class="insp-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <p class="small insp-help">Drag to turn. Scroll or pinch to zoom. Right-drag or use two fingers to move. Double-click a spot to go closer.</p>
+    <div class="insp-rows">
+      <span class="cfg-k" id="jz-insp-c">Color</span><div class="insp-ways" role="group" aria-labelledby="jz-insp-c"><div class="sw"><button class="swatch" type="button" data-way="blue" title="Cerulean Blue" aria-label="Color: Cerulean Blue" aria-pressed="true"><i style="background:#1f8fbf"></i></button><button class="swatch" type="button" data-way="black" title="Black" aria-label="Color: Black" aria-pressed="false"><i style="background:#1a1a1c"></i></button></div><span class="insp-way" aria-live="polite">Cerulean Blue, semi-transparent</span></div>
+      <span class="cfg-k" id="jz-insp-d">Details</span><div class="insp-btns" role="group" aria-labelledby="jz-insp-d"><button class="mbtn" type="button" data-go="rivets" aria-pressed="false">Rivets</button><button class="mbtn" type="button" data-go="hinge" aria-pressed="false">Hinge</button><button class="mbtn" type="button" data-go="bridge" aria-pressed="false">Bridge</button><button class="mbtn" type="button" data-go="pads" aria-pressed="false">Nose pads</button><button class="mbtn" type="button" data-go="lens" aria-pressed="false">Lens</button><button class="mbtn" type="button" data-go="tip" aria-pressed="false">Temple tip</button></div>
+      <span class="cfg-k" id="jz-insp-v">Views</span><div class="insp-btns" role="group" aria-labelledby="jz-insp-v"><button class="mbtn" type="button" data-go="angle" aria-pressed="false">Three-quarter</button><button class="mbtn" type="button" data-go="front" aria-pressed="false">Front</button><button class="mbtn" type="button" data-go="side" aria-pressed="false">Side</button><button class="mbtn" type="button" data-go="back" aria-pressed="false">Back</button><button class="mbtn" type="button" data-go="top" aria-pressed="false">Top</button></div>
+    </div>
+    <dl class="insp-facts"><div><dt>Eye size</dt><dd>50mm</dd></div><div><dt>Bridge size</dt><dd>20mm</dd></div><div><dt>Temple length</dt><dd>145mm</dd></div><div><dt>Front thickness</dt><dd>3–3.2mm</dd></div><div><dt>Temple thickness</dt><dd>0.6mm</dd></div></dl>
+    <p class="small" style="margin:20px 0 0">Shape and sizes come from the factory drawing. Colors and finishes are shown digitally and are confirmed with a physical sample.</p>
+    <a class="btn insp-enq" href="#visit" data-enq="JZ61202" style="margin-top:22px">Enquire about JZ61202</a>
+  </div>
+</section>
+
+<!-- ATELIER -->
+<section class="view" data-view="atelier">
+  <div class="two">
+    <div>
+      <h1>Behind the exhibition</h1>
+      <div class="label facts">Location · to confirm<br>Founded · to confirm<br>OEM/ODM manufacturer &amp; distributor<br>Acetate, Titanium, Mixed Materials ultra high-end eyewear</div>
+      <p>Reizo creates heirloom acetate, titanium and mixed material eyewear from its workshops in Japan and China for opticians, boutiques and collectors. Every pair of eyewear we handle is treated as an inspired object: imbued with idyllic creativity.</p>
+    </div>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:340px">Portrait to come</div><figcaption class="small">Name / Title</figcaption></figure>
+  </div>
+  <hr class="rule">
+  <div class="three">
+    <div><div class="ph" style="height:180px">Photograph</div><h2 class="h3">Sourcing</h2><div class="small">through authorised reseller accounts</div></div>
+    <div><div class="ph" style="height:180px">Photograph</div><h2 class="h3">Inspection</h2><div class="small">every frame checked before dispatch</div></div>
+    <div><div class="ph" style="height:180px">Photograph</div><h2 class="h3">Distribution</h2><div class="small">retail · wholesale · boutique partners</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="view" data-view="process">
+  <div style="padding-top:30px"><h1 style="max-width:760px">From the maker to your hands</h1></div>
+  <div class="ph film">▶ Film (video goes here)</div>
+  <div class="acc" style="padding-bottom:46px">
+    <details open><summary><span>01</span><h2 class="h3">Sourcing / Procurement</h2></summary><div class="body"><p>Frames come to Reizo through authorised reseller accounts, direct from the makers who design and build them.</p><div class="ph">Photograph</div></div></details>
+    <details><summary><span>02</span><h2 class="h3">Prototyping</h2></summary><div class="body"><p>Each design is drawn, specified and sampled before production. Samples are reviewed and refined with you until shape, fit and finish are approved.</p><div class="ph">Photograph</div></div></details>
+    <details><summary><span>03</span><h2 class="h3">Manufacturing</h2></summary><div class="body"><p>Approved designs go into production at our workshops in Japan and China, with materials and components checked against the approved sample.</p><div class="ph">Photograph</div></div></details>
+    <details><summary><span>04</span><h2 class="h3">Quality Control</h2></summary><div class="body"><p>Each frame is checked during production and again before dispatch: finish, hinges, alignment and packaging.</p><div class="ph">Photograph</div></div></details>
+    <details><summary><span>05</span><h2 class="h3">Delivery &amp; After-sales</h2></summary><div class="body"><p>Orders are packed with case and cloth. Warranty questions and replacement parts are handled through Reizo.</p><div class="ph">Photograph</div></div></details>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="view" data-view="journal">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:30px 0 18px">
+    <h1>Journal</h1>
+    <div class="tabs" role="group" aria-label="Journal filter"><button data-j="all" aria-pressed="true">All</button><button data-j="news" aria-pressed="false">News</button><button data-j="faq" aria-pressed="false">FAQ</button></div>
+  </div>
+  <div id="entries" style="padding-bottom:46px">
+    <article class="entry" data-k="faq"><span class="small">2025-10-21</span><div><h2 class="h3">How long does it take to produce acetate glasses?</h2><p>From cutting the acetate block to final polish, a look at the stages and the time each one takes.</p></div><div class="ph ph-img"><img src="img/acetate-dita-front.jpg" alt="Grey acetate sunglasses, front view" loading="lazy"></div></article>
+    <article class="entry" data-k="news"><span class="small">2025-10-21</span><div><h2 class="h3">A complete guide to glasses manufacturing</h2><p>Materials, components and the processes behind a finished frame.</p></div><div class="ph">Image</div></article>
+    <article class="entry" data-k="faq"><span class="small">2025-10-21</span><div><h2 class="h3">After-sales support</h2><p>What happens after delivery: warranty questions, replacement parts and reorders.</p></div><div class="ph">Image</div></article>
+    <article class="entry" data-k="news"><span class="small">2025-10-21</span><div><h2 class="h3">Quality control &amp; inspection</h2><p>How each order is checked before it leaves the factory.</p></div><div class="ph">Image</div></article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="view" data-view="faq">
+  <div style="padding-top:30px"><h1>Frequently asked questions</h1></div>
+  <p class="small" style="margin:10px 0 28px">Draft answers for Reizo to confirm.</p>
+  <div class="acc faq">
+    <details open><summary><span>01</span><h2 class="h3">Are your frames authentic?</h2></summary><div class="body"><p>Yes. Reizo sources every frame through authorised reseller accounts, direct from the makers.</p></div></details>
+    <details><summary><span>02</span><h2 class="h3">Do the frames take prescription lenses?</h2></summary><div class="body"><p>Yes. Optical frames such as Model M3171 ship with clear demo lenses, ready for your optician to glaze with your prescription.</p></div></details>
+    <details><summary><span>03</span><h2 class="h3">Are the colorways on this site exact?</h2></summary><div class="body"><p>Colors and finishes are shown digitally and are confirmed with a physical sample. Where a product page has sample photographs, they show the real finishes.</p></div></details>
+    <details><summary><span>04</span><h2 class="h3">Do you sell wholesale?</h2></summary><div class="body"><p>Yes. Opticians and boutiques can open a wholesale account. Choose “Wholesale” in the enquiry form.</p></div></details>
+    <details><summary><span>05</span><h2 class="h3">Can I order a frame that isn't shown here?</h2></summary><div class="body"><p>Often, yes. Send the model number and color and we will check availability with the maker.</p></div></details>
+    <details><summary><span>06</span><h2 class="h3">How long does delivery take?</h2></summary><div class="body"><p>It depends on stock and destination. We confirm the timeline when we reply to your enquiry.</p></div></details>
+    <details><summary><span>07</span><h2 class="h3">What about warranty and repairs?</h2></summary><div class="body"><p>Warranty claims and replacement parts are handled through Reizo with the maker. Keep your order details and get in touch.</p></div></details>
+    <details><summary><span>08</span><h2 class="h3">How do I start an enquiry?</h2></summary><div class="body"><p>Use the enquiry form on the Contact page, or email <a data-email href="mailto:info@reizo.example">info@reizo.example</a> with the models you have in mind and your quantities.</p></div></details>
+  </div>
+  <div class="center" style="padding:56px 0 110px"><p style="margin:0 0 18px">Still have a question?</p><a class="btn" href="#visit">Send an enquiry</a></div>
+</section>
+
+<!-- VISIT -->
+<section class="view" data-view="visit">
+  <div class="cb">
+    <div class="cb-in">
+      <h1>Start a project.</h1>
+      <div class="cb-grid">
+        <div class="cb-side">Or write to us directly<br><a data-email href="mailto:info@reizo.example">info@reizo.example</a></div>
+        <form id="enq-b" novalidate>
+          <p class="cb-ctx" id="b-ctx" hidden>Regarding <b id="b-ctx-t"></b> <button type="button" id="b-ctx-x" aria-label="Remove this model from the enquiry">×</button><input type="hidden" name="ctx" id="b-ctx-v"></p>
+          <p class="cb-sent">My name is <label class="sr" for="b-name">Your name</label><input id="b-name" name="name" placeholder="your name" autocomplete="name" required data-fit>
+            from <label class="sr" for="b-co">Brand or company</label><input id="b-co" name="company" placeholder="your brand" autocomplete="organization" data-fit>.
+            I&rsquo;m interested in <label class="sr" for="b-re">Interested in</label><select id="b-re" name="re" data-fit><option>the full collection</option><option>your acetate frames</option><option>your titanium frames</option><option>your mixed material frames</option><option>custom accessories</option></select>
+            and I&rsquo;d like to talk about <label class="sr" for="b-type">Enquiry type</label><select id="b-type" name="type" data-fit><option>a wholesale order</option><option>a licensing agreement</option><option>stock and availability</option><option>developing our own frames</option><option>something else</option></select>.
+            Reach me at <label class="sr" for="b-mail">Email</label><input id="b-mail" name="email" type="email" placeholder="email address" autocomplete="email" required data-fit>
+            or <label class="sr" for="b-tel">Phone (optional)</label><input id="b-tel" name="phone" type="tel" placeholder="phone" autocomplete="tel" data-fit>.</p>
+          <label class="sr" for="b-msg">Anything else (optional)</label><textarea class="cb-note" id="b-msg" name="message" rows="1" placeholder="Anything else? (optional)"></textarea>
+          <div class="cb-row">
+            <button class="cb-btn" type="submit">Prepare enquiry<span class="arr" aria-hidden="true">→</span></button>
+            <label class="cb-chk"><input type="checkbox" name="catalogue" id="b-cat"> Yes, send me the full catalogue too.</label>
+          </div>
+          <p class="cb-err" id="b-err" role="alert"></p>
+        </form>
+        <div class="cb-spacer"></div>
+        <div class="cb-done" id="b-done" hidden>
+          Your enquiry is ready to send to <b data-email>info@reizo.example</b>. Open it in your email app, or copy it and paste it into an email.
+          <div class="row"><a class="cb-btn" id="b-mailto" href="#">Open in email app</a><button class="cb-btn" id="b-copy" type="button">Copy enquiry</button></div>
+          <p class="small" id="b-copied" style="margin:10px 0 0;color:#1c1b19"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="pagenav" aria-label="Page navigation">
+  <a class="nextpage" id="next-page" href="#room-acetate"><span class="np-k">Next</span><span class="np-t" id="next-title">Collection</span><span class="np-a" aria-hidden="true">→</span></a>
+</nav>
+<button class="totop" id="to-top" type="button" aria-label="Back to top of page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<footer class="foot"><span>Be Original, Always Innovate</span><span>© Reizo</span></footer>
+</div>
+
+<script>
+{
+const ROOMS=[
+  {id:'acetate',n:'I',l:'Acetate',t:'Acetate Frames',s:'Acetate optical / Acetate sunglasses',f:true},
+  {id:'titanium',n:'II',l:'Titanium',t:'Titanium Frames',s:'Titanium optical / Titanium sunglasses',f:true},
+  {id:'metal',n:'III',l:'Mixed Materials',t:'Mixed Material Frames',s:'Mixed material optical / Mixed material sunglasses',f:true},
+  {id:'accessory',n:'IV',l:'Accessory',t:'Eyewear Accessory',s:'Hinges, components & accessories',f:false}];
+const FRAMES=['vesper','jz61202']; // frames with their own 3D page, at #<model name>
+const alt=(m)=>['sun','optical','sun','optical','sun','optical','sun','optical','sun'].map(k=>({type:k,t:`${m} ${k==='sun'?'sunglasses':'optical'}`}));
+const WORKS={
+  acetate:[{no:'Vesper',t:'Acetate optical frame, fluted silver inlays',type:'optical',img:'img/vesper-front.jpg?v=1',href:'#vesper'},...alt('Acetate').slice(1).map(w=>({...w,img:'img/acetate-dita-front.jpg'}))],
+  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:[{no:'JZ61202',t:'Mixed material optical frame, semi-transparent nylon front',type:'optical',img:'img/jz61202-front.jpg?v=2',href:'#jz61202'},...alt('Mixed material').slice(1).map(w=>({...w,img:'img/mixed-front.jpg?v=2'}))],
+  accessory:['Hinge component','Spring hinge','Temple core','Temple tip','Nose pad','Screw kit','Brow bar plate','Case','Cleaning cloth'].map(t=>({type:'comp',t,img:'img/accessory-case-front.jpg'}))};
+const MODELS=[['m5006','M5006'],['m3171','M3171']];
+const OPTS={ // fixed SKU colourways. M3171: enamel colour / metal finish. M5006: frame finish / lens tint
+  way5:[['pw-violet','Palladium White / Café Violet Gradient','linear-gradient(135deg,#dedcd8 50%,#c9a3c8 50%)'],['pw-cobalt','Palladium White / Cobalt Blue','linear-gradient(135deg,#dedcd8 50%,#8fa2d8 50%)'],['ag-sage','Antique Gold / Sage Green','linear-gradient(135deg,#b39b72 50%,#5f7a4c 50%)'],['bg-grey','Brushed Gold / Grey','linear-gradient(135deg,#d8bd84 50%,#4b4b4b 50%)'],['bg-blue','Brushed Gold / Café Blue Gradient','linear-gradient(135deg,#d8bd84 50%,#9b94dd 50%)']],
+  way:[['teal','Teal / Antique Gold','linear-gradient(135deg,#0d3a41 50%,#b39a6b 50%)'],['blackgold','Black / Gold','linear-gradient(135deg,#0e0e0e 50%,#dcc08b 50%)'],['blacksilver','Black / Silver','linear-gradient(135deg,#0e0e0e 50%,#d6d6d4 50%)'],['navy','Navy / Antique Silver','linear-gradient(135deg,#1c2944 50%,#a29f99 50%)']]};
+const SAMPLE={model:'m5006',way:'teal',way5:'pw-violet'}; // default model and colourways shown on load
+let cfg={...SAMPLE};
+try{const s=JSON.parse(localStorage.getItem('rz-cfg2')||'null');if(s&&OPTS.way.some(o=>o[0]===s.way)&&OPTS.way5.some(o=>o[0]===s.way5)&&MODELS.some(m=>m[0]===s.model))cfg={...SAMPLE,...s}}catch(e){}
+{const all=Object.values(OPTS).flat();document.documentElement.style.setProperty('--cfg-name',Math.max(...all.map(o=>o[1].length))+'ch');document.documentElement.style.setProperty('--cfg-sw',Math.max(...Object.values(OPTS).map(v=>v.length)))} // fixed config row: sized from the colour lists
+const nameOf=(k)=>OPTS[k].find(o=>o[0]===cfg[k])[1];
+const LABEL={ // homepage wall label per model
+  m5006:()=>{const [f,l]=nameOf('way5').split(' / ');return `<span class="ln"><b>Brand:</b> Matsuda</span><span class="ln"><b>Model M5006:</b> Titanium rimless sunglasses</span><span class="ln"><b>Material:</b> Titanium</span><span class="ln"><b>Frame:</b> ${f}</span><span class="ln"><b>Lens:</b> ${l}</span><a href="#object-m5006">View work →</a>`},
+  m3171:()=>`<span class="ln"><b>Brand:</b> Matsuda</span><span class="ln"><b>Model M3171:</b> Titanium round optical frame</span><span class="ln"><b>Material:</b> Titanium, enamel rim and temples</span><span class="ln"><b>Lens:</b> Clear demo lens, Rx-ready</span><span class="ln"><b>Color:</b> ${nameOf('way')}</span><a href="#object-m3171">View work →</a>`};
+window.PV={get cfg(){return cfg},view:'home',part:null};
+/* hero wall label: same box for every model and colourway (the largest: M3171 today), so it never moves when switching */
+const fitLabel=()=>{const lb=document.getElementById('hero-label');if(!lb)return;lb.style.minWidth=lb.style.minHeight='';
+  const narrow=matchMedia('(max-width:900px)').matches,c=lb.cloneNode(false);c.removeAttribute('id');
+  c.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;margin:0;${narrow?'width:'+lb.getBoundingClientRect().width+'px':'width:max-content'}`;
+  lb.parentElement.appendChild(c);const keep=cfg;let W=0,H=0;
+  for(const [m] of MODELS)for(const [w] of OPTS.way)for(const [w5] of OPTS.way5){cfg={...keep,model:m,way:w,way5:w5};c.innerHTML=LABEL[m]();W=Math.max(W,c.offsetWidth);H=Math.max(H,c.offsetHeight)}
+  cfg=keep;c.remove();if(!narrow)lb.style.minWidth=W+'px';lb.style.minHeight=H+'px'};
+document.fonts?.ready.then(fitLabel);addEventListener('resize',()=>{clearTimeout(fitLabel.t);fitLabel.t=setTimeout(fitLabel,150)});addEventListener('pv:route',()=>{if(PV.view==='home')requestAnimationFrame(fitLabel)});
+
+/* configurator */
+const cfgHTML=(home)=>{const k=home?(cfg.model==='m5006'?'way5':'way'):(String(window.PV?.view||'')==='object-m5006'?'way5':'way');return `<div class="cfg" role="group" aria-label="Configure the model">${home?`
+  <div class="cfg-row"><span class="cfg-k">Model</span><div class="mdl">${MODELS.map(([v,n])=>`<button class="mbtn" data-model="${v}" aria-pressed="${cfg.model===v}">${n}</button>`).join('')}</div></div>`:''}${[k].map(k=>`
+  <div class="cfg-row"><span class="cfg-k">Color</span>
+  <div class="sw">${OPTS[k].map(([v,n,c])=>`<button class="swatch" data-k="${k}" data-v="${v}" title="${n}" aria-label="Color: ${n}" aria-pressed="${cfg[k]===v}"><i class="${v==='havana'?'havana':''}" style="${c?`background:${c}`:''}"></i></button>`).join('')}</div>
+  <span class="cfg-v" data-name="${k}">${nameOf(k)}</span></div>`).join('')}</div>
+  <p class="small cfg-note">(On-screen colors may differ from the actual product due to display settings and lighting.)</p>`};
+const paintCfg=()=>{
+  {const hf=document.getElementById('hero-fallback');const f=cfg.model==='m3171'?['img/m3171-front.jpg','Model M3171 titanium optical frame, front view']:['img/m5006-front.jpg','Model M5006 rimless titanium sunglasses, front view'];if(hf&&!hf.src.endsWith(f[0])){hf.src=f[0];hf.alt=f[1]}} // placeholder shown until the 3D model starts: match the model that will load
+  document.querySelectorAll('[data-cfg]').forEach(el=>el.innerHTML=cfgHTML(!!el.closest('[data-view=home]')));
+  const lb=document.getElementById('hero-label');if(lb)lb.innerHTML=LABEL[cfg.model]();
+  document.querySelectorAll('[data-name]').forEach(el=>el.textContent=nameOf(el.dataset.name));
+};
+const setCfg=(next)=>{cfg={...cfg,...next};try{localStorage.setItem('rz-cfg2',JSON.stringify(cfg))}catch(e){}paintCfg();dispatchEvent(new CustomEvent('pv:config'))};
+document.addEventListener('click',e=>{
+  const mb=e.target.closest('.mbtn[data-model]');if(mb){setCfg({model:mb.dataset.model});return}
+  const b=e.target.closest('.swatch[data-k]');if(b){setCfg({[b.dataset.k]:b.dataset.v});return}
+});
+paintCfg();
+
+/* spec sheet (null shows a dash) */
+const SPECS=[['Eye size A',48,'mm'],['Eye size B',null,'mm'],['Bridge size',23,'mm'],['Temple length',145,'mm'],['Frame width','≈132','mm']];
+document.getElementById('spec-grid').innerHTML=SPECS.map(([k,v,u])=>`<div><dt>${k}</dt><dd class="${v==null?'tbc':''}">${v==null?'—':v+(u||'')}</dd></div>`).join('');
+document.getElementById('spec-note').hidden=SPECS.every(x=>x[1]!=null);
+const SPECS5=[['Eye size A',46,'mm'],['Eye size B','≈40','mm'],['Bridge size',22,'mm'],['Temple length',145,'mm']];
+document.getElementById('spec-grid5').innerHTML=SPECS5.map(([k,v,u])=>`<div><dt>${k}</dt><dd class="${v==null?'tbc':''}">${v==null?'—':v+(u||'')}</dd></div>`).join('');
+
+/* home room cards */
+document.getElementById('room-cards').innerHTML=ROOMS.map(r=>`<a class="room-card" href="#room-${r.id}"><div class="pic"><img src="${r.id==='acetate'?'img/acetate-dita-front.jpg':r.id==='metal'?'img/jz61202-front.jpg?v=2':r.id==='accessory'?'img/accessory-case-front.jpg':'img/m3171-front.jpg'}" alt="" loading="lazy"></div><span>${r.n} · ${r.l}</span></a>`).join('');
+
+/* rooms */
+let filter='all';
+const renderRoom=(id)=>{
+  const r=ROOMS.find(x=>x.id===id)||ROOMS[0];
+  document.getElementById('room-num').textContent='ROOM '+r.n;
+  document.getElementById('room-title').textContent=r.t;
+  document.getElementById('room-sub').textContent=r.s;
+  document.getElementById('room-tabs').innerHTML=ROOMS.map(x=>`<a href="#room-${x.id}" ${x.id===r.id?'aria-current="page"':''}>${x.n} ${x.l}</a>`).join('');
+  const rf=document.getElementById('room-filter');rf.innerHTML=['all','optical','sun'].map(f=>`<button data-f="${f}" aria-pressed="${filter===f}"${r.f?'':' tabindex="-1"'}>${f}</button>`).join('');rf.style.visibility=r.f?'':'hidden';rf.setAttribute('aria-hidden',r.f?'false':'true'); // keep the row's space so the room tabs stay put
+  const list=WORKS[r.id].filter(w=>!r.f||filter==='all'||w.type===filter);
+  document.getElementById('room-grid').innerHTML=list.map(w=>w.no?
+    `<a class="work" href="${w.href}"><div class="pic"><img src="${w.img}" alt="Model ${w.no}"></div><div class="label"><b>Model ${w.no}</b><br>${w.t}</div></a>`:
+    `<div class="work"><div class="pic"><img src="${w.img||'img/m3171-front.jpg'}" alt="" loading="lazy"></div><div class="label"><b>No. —</b><br>${w.t}</div></div>`).join('');
+  return r;
+};
+document.getElementById('room-filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderRoom(PV.room)});
+
+/* journal */
+document.querySelector('[data-view=journal] .tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-j]');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#entries .entry').forEach(a=>a.hidden=!(b.dataset.j==='all'||a.dataset.k===b.dataset.j));
+});
+
+/* callouts */
+document.querySelectorAll('.callout').forEach(c=>{
+  const set=(p)=>{PV.part=p;document.querySelectorAll('.callout').forEach(x=>x.setAttribute('aria-pressed',x.dataset.part===p&&PV.locked===p));dispatchEvent(new CustomEvent('pv:part'))};
+  c.addEventListener('mouseenter',()=>{if(!PV.locked)set(c.dataset.part)});
+  c.addEventListener('mouseleave',()=>{if(!PV.locked)set(null)});
+  c.addEventListener('click',()=>{PV.locked=PV.locked===c.dataset.part?null:c.dataset.part;set(PV.locked)});
+});
+
+/* enquiry */
+const ENQ_EMAIL='info@reizo.example'; // the enquiry address: change it here only
+document.querySelectorAll('[data-email]').forEach(a=>{a.textContent=ENQ_EMAIL;if(a.tagName==='A')a.href='mailto:'+ENQ_EMAIL});
+document.getElementById('enquire').addEventListener('click',()=>{PV.re=`Model M3171 · ${nameOf('way')}`});
+document.getElementById('enquire5').addEventListener('click',()=>{PV.re=`Model M5006 · ${nameOf('way5')}`});
+document.querySelectorAll('[data-enq]').forEach(b=>b.addEventListener('click',()=>{const sw=b.closest('.insp')?.querySelector('.swatch[aria-pressed=true]');PV.re=b.dataset.enq+(sw?' · '+(sw.title||''):'')}));
+/* contact: fill-in-the-blanks enquiry */
+{
+const fb=document.getElementById('enq-b');let textB='';const cv=document.createElement('canvas').getContext('2d');
+const fit=el=>{const cs=getComputedStyle(el);cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const t=el.tagName==='SELECT'?el.options[el.selectedIndex].text:(el.value||el.placeholder);
+  el.style.width=Math.ceil(cv.measureText(t).width+(el.tagName==='SELECT'?parseFloat(cs.fontSize)*1.05:6))+'px'};
+const fitAll=()=>fb.querySelectorAll('[data-fit]').forEach(fit);
+fb.querySelectorAll('[data-fit]').forEach(el=>{el.addEventListener('input',()=>{fit(el);el.classList.remove('bad')});el.addEventListener('change',()=>fit(el))});
+addEventListener('pv:route',()=>{if(PV.view==='visit')requestAnimationFrame(fitAll)});addEventListener('resize',()=>{clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,150)});
+document.fonts&&document.fonts.ready.then(fitAll);
+const note=document.getElementById('b-msg');note.addEventListener('input',()=>{note.style.height='auto';note.style.height=note.scrollHeight+'px'});
+const ctx=document.getElementById('b-ctx'),ctxT=document.getElementById('b-ctx-t'),ctxV=document.getElementById('b-ctx-v');
+const setCtx=t=>{ctx.hidden=!t;ctxT.textContent=t||'';ctxV.value=t||''};
+document.getElementById('b-ctx-x').addEventListener('click',()=>{setCtx('');document.getElementById('b-name').focus()});
+// an enquiry from a product page names the model and colour, and picks its material in the drop-down
+window.__prefillB=re=>{setCtx(re);const sel=document.getElementById('b-re');
+  const mat=/M3171|M5006/.test(re)?'your titanium frames':/Vesper/.test(re)?'your acetate frames':/JZ61202/.test(re)?'your mixed material frames':null;
+  if(mat)sel.value=mat;fit(sel)};
+fb.addEventListener('submit',e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(fb));const err=document.getElementById('b-err');
+  const nm=document.getElementById('b-name'),ml=document.getElementById('b-mail');
+  nm.classList.toggle('bad',!d.name.trim());ml.classList.toggle('bad',!/^\S+@\S+\.\S+$/.test(d.email));
+  if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){err.textContent='Please fill in your name and a valid email address.';(!d.name.trim()?nm:ml).focus();return}
+  err.textContent='';
+  const subject=`Enquiry · ${d.ctx||d.re} · ${d.type}`;
+  textB=`${subject}\n\n${d.ctx?'Regarding: '+d.ctx+'\n\n':''}My name is ${d.name}${d.company?' from '+d.company:''}. I'm interested in ${d.re} and I'd like to talk about ${d.type}.\nReach me at ${d.email}${d.phone?' or '+d.phone:''}.\n${d.catalogue?'\nPlease send me the full catalogue too.\n':''}${d.message?'\n'+d.message+'\n':''}`;
+  document.getElementById('b-mailto').href=`mailto:${ENQ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textB)}`;
+  document.getElementById('b-done').hidden=false;
+});
+document.getElementById('b-copy').addEventListener('click',async()=>{
+  const o=document.getElementById('b-copied');
+  try{await navigator.clipboard.writeText('To: '+ENQ_EMAIL+'\n'+textB);o.textContent='Copied.'}catch(e){o.textContent='Copy was blocked here. Select the text of your message and copy it manually.'}
+});
+}
+if(matchMedia('(hover:none) and (pointer:coarse)').matches)document.querySelectorAll('.hint-zoom').forEach(e=>e.textContent='pinch to zoom');
+/* mobile "More" menu */
+const moreBtn=document.querySelector('.more'),moreMenu=document.getElementById('more-menu');
+const isOpen=()=>moreMenu.classList.contains('open');
+const setMore=(o)=>{moreMenu.classList.toggle('open',o);moreMenu.inert=!o;moreBtn.setAttribute('aria-expanded',o);moreBtn.textContent=o?'MORE –':'MORE +'};
+moreBtn.addEventListener('click',()=>setMore(!isOpen()));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){setMore(false);moreBtn.focus()}});
+document.addEventListener('click',e=>{if(isOpen()&&!e.target.closest('.nav nav'))setMore(false)});
+
+/* page end: next page in menu order, back to top */
+{
+const NEXT={home:['Collection','#room-acetate'],collection:['Atelier','#atelier'],atelier:['Process','#process'],process:['Journal','#journal'],journal:['FAQ','#faq'],faq:['Contact','#visit']};
+const np=document.getElementById('next-page'),nt=document.getElementById('next-title');
+const paintNext=()=>{const h=String(PV.view||'home');const k=h.startsWith('room-')||h.startsWith('object')||FRAMES.includes(h)?'collection':h;const n=NEXT[k];
+  np.hidden=!n;if(n){nt.textContent=n[0];np.href=n[1];np.setAttribute('aria-label','Next page: '+n[0])}};
+addEventListener('pv:route',paintNext);
+const tt=document.getElementById('to-top');
+const showTop=()=>{const past=scrollY>document.documentElement.scrollHeight*.17; /* appears once the visitor has scrolled past 17% of the page's total height */
+  if(past!==tt.classList.contains('show')){tt.classList.toggle('show',past);if(!past&&document.activeElement===tt)tt.blur()}};
+addEventListener('scroll',showTop,{passive:true});addEventListener('resize',showTop);addEventListener('pv:route',()=>requestAnimationFrame(showTop));
+document.getElementById('to-top').addEventListener('click',()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__lenis)window.__lenis.scrollTo(0,{duration:reduce?0:1.2,immediate:reduce});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  document.querySelector('.brand')?.focus({preventScroll:true})});
+}
+/* router */
+const route=()=>{
+  let h=location.hash.slice(1)||'home';if(h.startsWith('inspect-')){h=h.slice(8);history.replaceState(null,'','#'+h)} /* old links */
+  if(h==='visit-b'){h='visit';history.replaceState(null,'','#visit')}let key=h;
+  if(h.startsWith('room-')){key='room';PV.room=h.slice(5);if(!ROOMS.some(r=>r.id===PV.room))PV.room='acetate';filter='all';renderRoom(PV.room)}
+  let v=document.querySelector(`[data-view="${key}"]`);if(!v){h='home';v=document.querySelector('[data-view=home]')}
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));
+  const nav=h.startsWith('room-')||h.startsWith('object')||FRAMES.includes(h)?'collection':h;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(h==='visit'&&PV.re){window.__prefillB(PV.re);PV.re=null}
+  setMore(false);moreBtn.classList.toggle('cur',['journal','faq','visit'].includes(nav));
+  PV.view=h;PV.locked=null;PV.part=null;paintCfg();
+  document.querySelectorAll('.callout').forEach(x=>x.setAttribute('aria-pressed','false'));
+  scrollTo(0,0);
+  dispatchEvent(new CustomEvent('pv:route'));
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* smooth scroll: light inertia, gentle ease in/out */
+let lenis=null;
+if(!reduce&&window.Lenis){try{
+  lenis=new Lenis({lerp:.07,wheelMultiplier:.9,smoothWheel:true,syncTouch:false,
+    prevent:n=>n.classList&&n.classList.contains('hit3d')});
+  window.__lenis=lenis;
+}catch(e){lenis=null}}
+/* parallax: elements with data-plx move by that % of their height across the viewport */
+const plx=()=>[...document.querySelectorAll('.view.on [data-plx]')];
+let items=[];const collect=()=>{items=plx()};
+function tick(t){
+  if(lenis)lenis.raf(t);
+  if(!reduce){const vh=innerHeight;for(const el of items){const r=(el.parentElement||el).getBoundingClientRect();
+    if(r.bottom<-50||r.top>vh+50)continue;const p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2); // -1..1
+    el.style.transform=innerWidth<900?'none':`translate3d(0,${(-p*parseFloat(el.dataset.plx)).toFixed(2)}%,0)`} /* stacked mobile layout: no text parallax, so text never rides up over the image */
+    // scroll-linked slide in from the left; progress only ever increases, so it stays anchored on scroll-up
+    for(const el of document.querySelectorAll('.view.on [data-slide]')){const r=el.getBoundingClientRect();
+      const raw=Math.min(1,Math.max(0,(vh*1.4-r.top)/(vh*.85))); /* starts ~40% of a screen before it appears */const prog=Math.max(+el.dataset.prog||0,raw);el.dataset.prog=prog;
+      // ease toward the scroll target over time, then shape it with an ease-in-out curve
+      el._cur=(el._cur||0)+(prog-(el._cur||0))*.045;if(prog-el._cur<.004)el._cur=prog;
+      const c=el._cur,e=c<.5?4*c*c*c:1-Math.pow(-2*c+2,3)/2;el.style.transform=`translate3d(${((el.dataset.slide==='r'?1:-1)*(1-e)*38).toFixed(2)}vw,0,0)`;el.style.opacity=(.3+.7*e).toFixed(3)}}
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* ease-in reveal */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.18});
+const arm=()=>{collect();document.querySelectorAll('.view.on .reveal:not(.in)').forEach(el=>io.observe(el))};
+addEventListener('pv:route',()=>{if(lenis)lenis.scrollTo(0,{immediate:true});arm()});
+addEventListener('resize',collect);arm();
+}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* 3D loader: each viewer (and three.js) downloads only when a page that shows it opens.
+   If the 3D code can't load (blocked CDN, old browser) or stalls, the still photo stays and the
+   "Hanging the work" text goes away. Bump a viewer's ?v= here when its file changes. */
+const VIEWERS=[
+  {src:'./3d/eyewear-viewer.js?v=20261229a',when:v=>v==='home'||v.startsWith('object-'),root:()=>document.body,ready:()=>document.body.classList.contains('has3d')},
+  {src:'./3d/vesper-viewer.js?v=2',when:v=>v==='vesper',root:()=>document.querySelector('[data-view=vesper] [data-inspect]'),ready:r=>r.classList.contains('is-ready')},
+  {src:'./3d/jz61202-viewer.js?v=5',when:v=>v==='jz61202',root:()=>document.querySelector('[data-view=jz61202] [data-inspect]'),ready:r=>r.classList.contains('is-ready')}];
+const STALL_MS=20000;
+const giveUp=(v)=>{const r=v.root();if(!r||v.ready(r))return;
+  if(r===document.body){r.classList.add('no3d');return}
+  r.classList.add('no-gl');r.querySelector('.insp-stage')?.classList.add('no-gl');
+  const st=r.querySelector('.insp-status');if(st)st.textContent='The 3D model could not load here. Showing a still picture instead.'};
+const load=()=>{const view=String(window.PV?.view||'home');
+  for(const v of VIEWERS){if(v.started||!v.when(view))continue;v.started=true;
+    const t=setTimeout(()=>{if(!v.loaded)giveUp(v)},STALL_MS); // the code itself stalled; slow model downloads show their own progress
+    import(v.src).then(()=>{v.loaded=true;clearTimeout(t)}).catch(e=>{console.error('3D viewer failed to load',e);clearTimeout(t);giveUp(v)})}};
+addEventListener('pv:route',load);load();
+</script>
+</body>
+</html>
