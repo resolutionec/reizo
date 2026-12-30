@@ -548,10 +548,10 @@ form{display:flex;flex-direction:column;gap:6px}
 <!-- INSPECT: KF26-065 -->
 <section class="view" data-view="kf26-065">
   <div class="crumb"><a href="#room-metal">COLLECTION</a> / <a href="#room-metal">III MIXED MATERIALS</a> / KF26-065</div>
-  <div class="insp" data-inspect="kf26-065" data-glb="assets/3d/kf26-065/kf26-065.glb?v=1" data-bytes="934052">
+  <div class="insp" data-inspect="kf26-065" data-glb="assets/3d/kf26-065/kf26-065.glb?v=2" data-bytes="1699996">
     <div class="insp-head"><h1>KF26-065</h1><p class="small">Rimless wrap sunglasses in matte black TR90, with gray lenses and frosted silicone nose pads</p></div>
     <div class="insp-stage" tabindex="0" role="group" aria-label="KF26-065 3D model. Arrow keys turn it, plus and minus zoom, zero resets.">
-      <img class="insp-poster" src="img/kf26-065-hero.jpg?v=1" alt="KF26-065 sunglasses in matte black with gray lenses, three-quarter view">
+      <img class="insp-poster" src="img/kf26-065-hero.jpg?v=2" alt="KF26-065 sunglasses in matte black with gray lenses, three-quarter view">
       <p class="insp-status" role="status">Hanging the work…</p>
       <div class="insp-scale" aria-hidden="true"><span>10 mm</span><i></i></div>
       <div class="insp-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
@@ -682,7 +682,7 @@ const FRAMES=['vesper','jz61202','kf26-065']; // frames with their own 3D page, 
 const alt=(m)=>['sun','optical','sun','optical','sun','optical','sun','optical','sun'].map(k=>({type:k,t:`${m} ${k==='sun'?'sunglasses':'optical'}`}));
 const WORKS={
   acetate:[{no:'Vesper',t:'Acetate optical frame, fluted silver inlays',type:'optical',img:'img/vesper-front.jpg?v=1',href:'#vesper'},...alt('Acetate').slice(1).map(w=>({...w,img:'img/acetate-dita-front.jpg'}))],
-  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:[{no:'JZ61202',t:'Mixed material optical frame, semi-transparent nylon front',type:'optical',img:'img/jz61202-front.jpg?v=2',href:'#jz61202'},{no:'KF26-065',t:'Mixed material rimless wrap sunglasses, matte black TR90',type:'sun',img:'img/kf26-065-front.jpg?v=1',href:'#kf26-065'},...alt('Mixed material').slice(2).map(w=>({...w,img:'img/mixed-front.jpg?v=2'}))],
+  titanium:[{no:'M5006',t:'Titanium rimless sunglasses',type:'sun',img:'img/m5006-front.jpg',href:'#object-m5006'},{no:'M3171',t:'Titanium round optical frame',type:'optical',img:'img/m3171-front.jpg',href:'#object-m3171'},...alt('Titanium').slice(2)],metal:[{no:'JZ61202',t:'Mixed material optical frame, semi-transparent nylon front',type:'optical',img:'img/jz61202-front.jpg?v=2',href:'#jz61202'},{no:'KF26-065',t:'Mixed material rimless wrap sunglasses, matte black TR90',type:'sun',img:'img/kf26-065-front.jpg?v=2',href:'#kf26-065'},...alt('Mixed material').slice(2).map(w=>({...w,img:'img/mixed-front.jpg?v=2'}))],
   accessory:['Hinge component','Spring hinge','Temple core','Temple tip','Nose pad','Screw kit','Brow bar plate','Case','Cleaning cloth'].map(t=>({type:'comp',t,img:'img/accessory-case-front.jpg'}))};
 const MODELS=[['m5006','M5006'],['m3171','M3171']];
 const OPTS={ // fixed SKU colourways. M3171: enamel colour / metal finish. M5006: frame finish / lens tint
