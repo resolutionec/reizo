@@ -14,9 +14,10 @@ const FOV=26,BRASS=new THREE.Color(0xb08a52);
 /* ---------- colorways: frame color, lens tint and how dark the lens looks (no transmission: it shimmers on phones) ---------- */
 const WAYS={
   black:{name:'Matte Black, gray lenses',frame:0x1b1b1d,lens:0x222427,tint:.8},
-  ruby:{name:'Matte Black, Ruby Sunset lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:1}};
-// Ruby Sunset mirror: the color you see depends on the angle, violet straight on, then rose, ruby and orange (sampled from the owner's reference photos)
-const MIRROR={on:{value:0},ramp:{value:[0x8a5594,0x996388,0x98445a,0x9e4d46].map(c=>new THREE.Color(c))}};
+  ruby:{name:'Matte Black, Ruby Sunset lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0x8a5594,0x996388,0x98445a,0x9e4d46]},
+  blue:{name:'Matte Black, Sky Blue lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0x589fb6,0x5593c2,0x4b7ab8,0x4059a2]}};
+// mirror coatings: four colors from straight on to steep angles, sampled from the owner's reference photos. Ruby Sunset: violet, rose, ruby, orange. Sky Blue: aqua, sky, azure, royal
+const MIRROR={on:{value:0},ramp:{value:[0,0,0,0].map(()=>new THREE.Color())}};
 
 /* ---------- views: direction from the target (front = +z), target in mm, width of the area shown in mm ---------- */
 const ALL=[0,-13,-62];
@@ -59,7 +60,7 @@ function lightbox(){ // product-photo light tent: pale all round, soft boxes abo
   return s;
 }
 function paint(){
-  const w=WAYS[way];for(const m of frames)m.color.set(w.frame);for(const o of meshes.lens)for(const m of [o.userData.base,o.userData.hi]){m.color.set(w.lens);m.opacity=w.tint}MIRROR.on.value=w.mirror?1:0;
+  const w=WAYS[way];for(const m of frames)m.color.set(w.frame);for(const o of meshes.lens)for(const m of [o.userData.base,o.userData.hi]){m.color.set(w.lens);m.opacity=w.tint}MIRROR.on.value=w.mirror?1:0;w.mirror?.forEach((c,i)=>MIRROR.ramp.value[i].set(c));
   ui('[data-way]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===way));
   ui('.insp-way').forEach(e=>e.textContent=w.name);dirty=true;
 }
