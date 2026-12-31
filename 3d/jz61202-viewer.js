@@ -14,7 +14,9 @@ const FOV=26,BRASS=new THREE.Color(0xb08a52);
 /* ---------- colorways: alpha is how solid the acetate looks face-on (no transmission: it shimmers on phones) ---------- */
 const WAYS={
   blue:{name:'Cerulean Blue, semi-transparent',c:0x1593c9,rough:.36,coat:0,front:.55,back:.5,metal:0x0b5f8c},
-  black:{name:'Black, semi-transparent',c:0x131315,rough:.38,coat:0,front:.86,back:.6,metal:0x0c0c0d}};
+  black:{name:'Black, semi-transparent',c:0x131315,rough:.38,coat:0,front:.86,back:.6,metal:0x0c0c0d},
+  pink:{name:'Light Pink, semi-transparent',c:0xe88cc8,rough:.36,coat:0,front:.42,back:.36,metal:0xc06fa0},   // chip TRLT-PURPLE
+  plum:{name:'Plum, semi-transparent',c:0x5e0432,rough:.37,coat:0,front:.8,back:.58,metal:0x450a28}};           // chip TPK-PT7562C
 
 /* ---------- views: direction from the target (front = +z), target in mm, width of the area shown in mm ---------- */
 const ALL=[0,-13,-62];
