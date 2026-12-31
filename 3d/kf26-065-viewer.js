@@ -15,8 +15,9 @@ const FOV=26,BRASS=new THREE.Color(0xb08a52);
 const WAYS={
   black:{name:'Matte Black, gray lenses',frame:0x1b1b1d,lens:0x222427,tint:.8},
   ruby:{name:'Matte Black, Ruby Sunset lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0x8a5594,0x996388,0x98445a,0x9e4d46]},
-  blue:{name:'Matte Black, Sky Blue lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0x589fb6,0x5593c2,0x4b7ab8,0x4059a2]}};
-// mirror coatings: four colors from straight on to steep angles, sampled from the owner's reference photos. Ruby Sunset: violet, rose, ruby, orange. Sky Blue: aqua, sky, azure, royal
+  blue:{name:'Matte Black, Sky Blue lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0x589fb6,0x5593c2,0x4b7ab8,0x4059a2]},
+  pink:{name:'Matte Black, Pink Flash lenses',frame:0x1b1b1d,lens:0x222427,tint:.8,mirror:[0xb084a9,0xa9739f,0xa66b8b,0xa56b7d]}};
+// mirror coatings: four colors from straight on to steep angles, sampled from the owner's reference photos. Ruby Sunset: violet, rose, ruby, orange. Sky Blue: aqua, sky, azure, royal. Pink Flash: orchid pink, orchid, rose, dusty rose
 const MIRROR={on:{value:0},ramp:{value:[0,0,0,0].map(()=>new THREE.Color())}};
 
 /* ---------- views: direction from the target (front = +z), target in mm, width of the area shown in mm ---------- */
